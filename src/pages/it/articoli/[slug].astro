@@ -1,8 +1,0 @@
----
-import Post from '../../blog/_Post.astro';
-import { posts, caminhosPosts } from '../../blog/_dados';
-export async function getStaticPaths() {
-  return caminhosPosts(await posts('it', 'artigo'));
-}
----
-<Post {...Astro.props} />
