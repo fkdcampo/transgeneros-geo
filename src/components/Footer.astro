@@ -1,0 +1,107 @@
+---
+// Rodapé no layout do Lovable (C2), com os dados legais da casa. Texto institucional do Lovable não volta (CFM).
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo-rodape.png';
+import { t } from '../i18n/ui';
+import { tm, type ChaveMoldura } from '../i18n/moldura';
+import { clinica, medico, diretoraTecnica } from '../config/site';
+import { linkPara } from '../i18n/equivalentes';
+import { por } from '../i18n/idiomas';
+interface Props { idioma: string }
+const { idioma } = Astro.props;
+// Título da diretora técnica no idioma da página (pt usa Dra.).
+const tituloDiretora = por(idioma, { 'pt-BR': 'Dra.', it: 'Dott.ssa', en: 'Dr.', es: 'Dra.', fr: 'Dr', de: 'Dr.' });
+const nomeDiretora = diretoraTecnica.nome.replace(/^Dra\. /, `${tituloDiretora} `);
+const ano = new Date().getFullYear();
+const mapa = `https://maps.google.com/?q=${encodeURIComponent(clinica.endereco.linha)}`;
+// I1: rota pt-BR levada ao idioma da página (landings: de-CH usa de, en-GB usa en, pt-PT usa pt-BR).
+const r = (href: string) => linkPara(href, idioma);
+const item = (chave: ChaveMoldura, href: string) => ({ rotulo: tm(idioma, chave), href: r(href) });
+const links = [
+  item('sobre', '/sobre'),
+  item('procedimentos', '/procedimentos'),
+  item('peritoneo', '/cirurgia-robotica'),
+  item('medico', '/dr-martins'),
+  item('europa', '/internacional'),
+];
+const procs = [
+  item('fFacial', '/procedimentos/feminizacao-facial'),
+  item('fRedesignacao', '/procedimentos/redesignacao-sexual'),
+  item('fCorporal', '/procedimentos/feminizacao-corporal'),
+];
+const sociais = [
+  { rotulo: 'Instagram', url: 'https://www.instagram.com/transgendercenterbrazil/', icone: '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>' },
+  { rotulo: 'YouTube', url: 'https://youtube.com/@drmartinsjr', icone: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>' },
+  { rotulo: 'Facebook', url: 'https://www.facebook.com/TransgenderCenterBrazil', icone: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>' },
+];
+const svg = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const pin = '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>';
+const fone = '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>';
+const mail = '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>';
+---
+<footer class="mt-auto bg-foreground text-background">
+  <div class="container-medical py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div class="lg:col-span-1">
+        <div class="mb-6">
+          <Image src={logo} alt={clinica.nomeFantasia} width={256} height={256} densities={[1, 2]} loading="lazy" class="h-40 sm:h-48 lg:h-64 w-auto" />
+        </div>
+        <div class="flex items-center gap-4">
+          {sociais.map((s) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={s.rotulo} class="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><Fragment set:html={`<svg ${svg} class="h-5 w-5">${s.icone}</svg>`} /></a>
+          ))}
+        </div>
+      </div>
+      <div>
+        <h2 class="font-display text-lg font-semibold mb-6">{tm(idioma, 'linksRapidos')}</h2>
+        <ul class="space-y-3">
+          {links.map((l) => <li><a class="text-background/70 hover:text-primary transition-colors text-sm" href={l.href}>{l.rotulo}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-display text-lg font-semibold mb-6">{tm(idioma, 'procedimentos')}</h2>
+        <ul class="space-y-3">
+          {procs.map((l) => <li><a class="text-background/70 hover:text-primary transition-colors text-sm" href={l.href}>{l.rotulo}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-display text-lg font-semibold mb-6">{t(idioma, 'rodapeContato')}</h2>
+        <address class="not-italic">
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3"><Fragment set:html={`<svg ${svg} class="h-5 w-5 text-primary flex-shrink-0 mt-0.5">${pin}</svg>`} /><a href={mapa} rel="noopener" target="_blank" class="text-background/70 hover:text-primary transition-colors text-sm">{clinica.endereco.linha}</a></li>
+            <li><a href={`tel:${clinica.telefoneE164}`} class="flex items-center gap-3 text-background/70 hover:text-primary transition-colors text-sm"><Fragment set:html={`<svg ${svg} class="h-5 w-5 text-primary flex-shrink-0">${fone}</svg>`} />{clinica.telefone}</a></li>
+            <li><a href={`mailto:${clinica.email}`} class="flex items-center gap-3 text-background/70 hover:text-primary transition-colors text-sm break-all"><Fragment set:html={`<svg ${svg} class="h-5 w-5 text-primary flex-shrink-0">${mail}</svg>`} />{clinica.email}</a></li>
+            <li class="text-background/70 text-sm"><span class="font-semibold text-background">{t(idioma, 'rodapeHorario')}:</span> {t(idioma, 'rodapeHorarioTexto')}</li>
+          </ul>
+        </address>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-background/10">
+    <div class="container-medical py-4 flex flex-col md:flex-row items-center justify-center gap-6 text-sm">
+      <a href={`tel:${clinica.telefoneE164}`} class="flex items-center gap-2 text-background/70 hover:text-primary transition-colors"><Fragment set:html={`<svg ${svg} class="h-4 w-4 text-primary">${fone}</svg>`} />{clinica.telefone}</a>
+      <a href={`mailto:${clinica.email}`} class="flex items-center gap-2 text-background/70 hover:text-primary transition-colors"><Fragment set:html={`<svg ${svg} class="h-4 w-4 text-primary">${mail}</svg>`} />{clinica.email}</a>
+    </div>
+  </div>
+  <div class="border-t border-background/10">
+    <div class="container-medical py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-background/70 text-sm">© {ano} {clinica.nomeFantasia}. {t(idioma, 'direitos')}</p>
+      <div class="flex items-center gap-6 text-sm">
+        <a class="text-background/70 hover:text-primary transition-colors" href={linkPara('/politica-de-privacidade', idioma)}>{t(idioma, 'politica')}</a>
+        <button type="button" id="preferencias-cookies" class="cursor-pointer text-background/70 hover:text-primary transition-colors">{t(idioma, 'preferenciasCookies')}</button>
+      </div>
+      <div class="text-background/70 text-xs text-center md:text-right">
+        <p>{t(idioma, 'rodapeDiretora')}: {nomeDiretora}</p>
+        <p>CRM {diretoraTecnica.crm} | RQE {diretoraTecnica.rqe}</p>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-background/10">
+    <div id="bloco-legal" class="container-medical space-y-1 py-4 text-center text-xs leading-relaxed text-background/70">
+      <p>{clinica.razaoSocial} · CNPJ {clinica.cnpj} · CNES {clinica.cnes}</p>
+      <p>{clinica.endereco.linha}</p>
+      <p>{t(idioma, 'rodapeDiretora')}: {diretoraTecnica.texto.replace(diretoraTecnica.nome, nomeDiretora)}</p>
+      <p>{t(idioma, 'rodapeMedico')}: Dr. {medico.nomeCanonico}, {medico.crms.map((c) => c.texto).join(por(idioma, { 'pt-BR': ' e ', it: ' e ', en: ' and ', es: ' y ', fr: ' et ', de: ' und ' }))}</p>
+    </div>
+  </div>
+</footer>

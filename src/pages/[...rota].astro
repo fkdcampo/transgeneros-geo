@@ -1,0 +1,17 @@
+---
+// T14: rota genérica. Gera só entradas de `paginas` com layout conteudo ou landing, fora de rascunho
+// e fora das rotas com página dedicada (src/lib/rotas-dedicadas.ts).
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Conteudo from '../layouts/Conteudo.astro';
+import Landing from '../layouts/Landing.astro';
+import { ehDedicada, layoutsGenericos } from '../lib/rotas-dedicadas';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('paginas', (e) =>
+    !e.data.rascunho && (layoutsGenericos as readonly string[]).includes(e.data.layout) && !ehDedicada(e.data.rota));
+  return paginas.map((entrada) => ({ params: { rota: entrada.data.rota.replace(/^\//, '') }, props: { entrada } }));
+}
+
+const { entrada } = Astro.props as { entrada: CollectionEntry<'paginas'> };
+---
+{entrada.data.layout === 'landing' ? <Landing entrada={entrada} /> : <Conteudo entrada={entrada} />}

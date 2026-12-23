@@ -1,0 +1,25 @@
+---
+// C3: home no layout do Index.tsx do Lovable, na mesma ordem de seções.
+// HBOSection e TestimonialsSection saem (decisão 7). Usada por / e /it.
+import HeroSection from './HeroSection.astro';
+import FeaturedVideosSection from './FeaturedVideosSection.astro';
+import SatelliteArticlesSection from './SatelliteArticlesSection.astro';
+import AboutSection from './AboutSection.astro';
+import ServicesSection from './ServicesSection.astro';
+import RoboticSurgerySection from './RoboticSurgerySection.astro';
+import BlumenauSection from './BlumenauSection.astro';
+import JourneySection from './JourneySection.astro';
+import CTASection from './CTASection.astro';
+import type { DadosHome } from './conteudo';
+interface Props { dados: DadosHome; idioma: string }
+const { dados, idioma } = Astro.props;
+---
+<HeroSection dados={dados} idioma={idioma} />
+<FeaturedVideosSection dados={dados} idioma={idioma} />
+<SatelliteArticlesSection dados={dados} />
+<AboutSection dados={dados} />
+<ServicesSection dados={dados} />
+<RoboticSurgerySection dados={dados} />
+<BlumenauSection dados={dados} />
+<JourneySection dados={dados} />
+<CTASection dados={dados} idioma={idioma} />

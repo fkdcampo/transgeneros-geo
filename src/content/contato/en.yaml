@@ -1,0 +1,14 @@
+idioma: "en"
+rota: "/en/contact"
+chave: "contato"
+titulo: "Contact and Appointments | Transgender Center Brazil"
+descricao: "Contact Transgender Center Brazil on WhatsApp +55 47 99753-9629 or by e-mail. In-person consultation in Blumenau, SC, or video consultation."
+secoes:
+  abertura:
+    texto: "Contact\n\n# Get in Touch\n\nWe are here to help you on your journey. Get in touch to book a consultation or ask your questions."
+  contact-us-on-whatsapp:
+    titulo: "Contact Us on WhatsApp"
+    texto: "Choose the option that best suits your needs and talk directly to our team\n\n### Questions\n\nAsk your questions about the procedures\n\n[WhatsApp](https://wa.me/5547997539629?text=Hello%2C%20I%27m%20on%20the%20website%20and%20I%27d%20like%20to%20ask%20a%20few%20questions%20about%20the%20procedures.)\n\n### Book a Consultation\n\nBook your in-person consultation\n\n[WhatsApp](https://wa.me/5547997539629?text=Hello%2C%20I%27m%20on%20the%20website%20and%20I%27d%20like%20to%20book%20an%20in-person%20consultation.)\n\n### Video Consultation\n\nOnline consultations for patients who live far away\n\n[WhatsApp](https://wa.me/5547997539629?text=Hello%2C%20I%27m%20on%20the%20website%20and%20I%27d%20like%20to%20book%20a%20video%20consultation.)\n\n### General Enquiries\n\nTalk directly to our team\n\n[WhatsApp](https://wa.me/5547997539629?text=Hello%2C%20I%27m%20on%20the%20website%20and%20I%27d%20like%20more%20information.)\n\n### Contact Details\n\nTelephone\n\n[+55 47 99753-9629](tel:+5547997539629)\n\nE-mail\n\n[clinicadr.martins@hotmail.com](mailto:clinicadr.martins@hotmail.com)\n\nAddress\n\n[R. Armando Odebrecht, 70 - Salas 807-808 - Garcia, Blumenau - SC](https://maps.google.com/?q=R.+Armando+Odebrecht,+70+Garcia+Blumenau+SC)\n\nOpening Hours\n\nMonday to Friday: 8 am to 6 pm"
+  guidelines-for-virtual-consultations:
+    titulo: "Guidelines for Virtual Consultations"
+    texto: "We follow the rules and guidelines of the Brazilian Federal Council of Medicine (Conselho Federal de Medicina) and offer online consultations with an electronic medical record.\n\n[Book a Video Consultation](https://wa.me/5547997539629?text=Hello%2C%20I%27m%20on%20the%20website%20and%20I%27d%20like%20to%20book%20a%20video%20consultation.)"

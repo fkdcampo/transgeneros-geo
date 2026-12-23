@@ -1,0 +1,15 @@
+---
+import { t } from '../i18n/ui';
+interface Props { itens: { nome: string; href?: string }[]; idioma?: string }
+const { itens, idioma } = Astro.props;
+---
+<nav aria-label={t(idioma, 'trilha')} class="text-sm text-muted-foreground">
+  <ol class="flex flex-wrap items-center gap-2">
+    {itens.map((i, n) => (
+      <li class="flex items-center gap-2">
+        {n > 0 && <span aria-hidden="true">/</span>}
+        {i.href && n < itens.length - 1 ? <a href={i.href} class="underline-offset-4 hover:text-foreground hover:underline">{i.nome}</a> : <span aria-current="page" class="text-foreground">{i.nome}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

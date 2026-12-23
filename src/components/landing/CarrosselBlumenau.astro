@@ -1,0 +1,54 @@
+---
+// C6: carrossel de Blumenau (Embla no Lovable). Um slide por vez, setas anterior e próximo.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icone from './Icone.astro';
+interface Slide { imagem: ImageMetadata; alt: string }
+interface Props { slides: Slide[]; titulo: string; subtitulo: string; anterior: string; proximo: string }
+const { slides, titulo, subtitulo, anterior, proximo } = Astro.props;
+// Os slides escondidos só ganham src quando o carrossel chega perto da tela.
+const extras = await Promise.all(slides.slice(1).map((s) => getImage({ src: s.imagem, widths: [400, 700, 1000] })));
+---
+<div class="relative w-full" role="region" aria-roledescription="carousel" data-carrossel>
+  <div class="overflow-hidden">
+    <div class="flex -ml-4 transition-transform duration-500" data-trilho>
+      {slides.map((s, i) => (
+        <div role="group" aria-roledescription="slide" class="min-w-0 shrink-0 grow-0 basis-full pl-4" aria-hidden={i === 0 ? undefined : 'true'}>
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-border shadow-xl relative group">
+            {i === 0
+              ? <Image src={s.imagem} alt={s.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 600px, 92vw" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              : <img data-src={extras[i - 1].src} data-srcset={extras[i - 1].srcSet.attribute} sizes="(min-width: 1024px) 600px, 92vw" width={s.imagem.width} height={s.imagem.height} alt={s.alt} decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+              <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                <p class="font-display text-2xl font-semibold mb-1">{titulo}</p>
+                <p class="text-white/80 text-sm">{subtitulo}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <button type="button" data-anterior class="inline-flex items-center justify-center border border-input absolute h-8 w-8 rounded-full top-1/2 -translate-y-1/2 left-4 bg-background/80 backdrop-blur-sm hover:bg-background"><Icone nome="esquerda" /><span class="sr-only">{anterior}</span></button>
+  <button type="button" data-proximo class="inline-flex items-center justify-center border border-input absolute h-8 w-8 rounded-full top-1/2 -translate-y-1/2 right-4 bg-background/80 backdrop-blur-sm hover:bg-background"><Icone nome="direita" /><span class="sr-only">{proximo}</span></button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carrossel]').forEach((el) => {
+    const trilho = el.querySelector<HTMLElement>('[data-trilho]')!;
+    const slides = [...trilho.children] as HTMLElement[];
+    let i = 0;
+    const carregar = () => el.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((im) => {
+      im.srcset = im.dataset.srcset ?? '';
+      im.src = im.dataset.src ?? '';
+      im.removeAttribute('data-src');
+    });
+    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { carregar(); o.disconnect(); } }, { rootMargin: '200px' }).observe(el);
+    const ir = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      trilho.style.transform = `translate3d(-${i * 100}%, 0, 0)`;
+      slides.forEach((s, k) => (k === i ? s.removeAttribute('aria-hidden') : s.setAttribute('aria-hidden', 'true')));
+    };
+    el.querySelector('[data-anterior]')?.addEventListener('click', () => ir(i - 1));
+    el.querySelector('[data-proximo]')?.addEventListener('click', () => ir(i + 1));
+  });
+</script>

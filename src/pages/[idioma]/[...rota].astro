@@ -1,0 +1,82 @@
+---
+// I1: template dos idiomas novos (en, es, fr, de). Gera o site inteiro do idioma com os mesmos componentes
+// das páginas pt-BR e it (src/components/rotas, layouts Conteudo e Landing, blog/_Lista e blog/_Post).
+// Uma página existe no idioma quando o arquivo de conteúdo dele existe em src/content; a URL é o campo
+// `rota` do arquivo traduzido (sempre com o prefixo do idioma, como /en/contact). Sem arquivo, sem rota.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Conteudo from '../../layouts/Conteudo.astro';
+import Landing from '../../layouts/Landing.astro';
+import RotaHome from '../../components/rotas/RotaHome.astro';
+import RotaContato from '../../components/rotas/RotaContato.astro';
+import RotaInternacional from '../../components/rotas/RotaInternacional.astro';
+import RotaListaProcedimentos from '../../components/rotas/RotaListaProcedimentos.astro';
+import RotaProcedimento from '../../components/rotas/RotaProcedimento.astro';
+import RotaMedico from '../../components/rotas/RotaMedico.astro';
+import RotaEquipe from '../../components/rotas/RotaEquipe.astro';
+import RotaIndicacoes from '../../components/rotas/RotaIndicacoes.astro';
+import RotaPublicacoes from '../../components/rotas/RotaPublicacoes.astro';
+import Lista from '../blog/_Lista.astro';
+import Post from '../blog/_Post.astro';
+import { posts, type Tipo } from '../blog/_dados';
+import { NOVOS, defDe, type IdiomaSite } from '../../i18n/idiomas';
+
+type Alvo =
+  | { tipo: 'generica'; entrada: CollectionEntry<'paginas'> }
+  | { tipo: 'home' | 'contato' | 'internacional' | 'procedimentos' | 'dr-martins' | 'nossa-equipe' | 'indicacoes' | 'publicacoes'; idioma: IdiomaSite }
+  | { tipo: 'procedimento'; proc: CollectionEntry<'procedimentos'>; todos: CollectionEntry<'procedimentos'>[] }
+  | { tipo: 'post'; post: CollectionEntry<'blog'>; todos: CollectionEntry<'blog'>[] }
+  | { tipo: 'lista'; idioma: IdiomaSite; tipoPost: Tipo; base: string; lista: CollectionEntry<'blog'>[] };
+
+export async function getStaticPaths() {
+  // getStaticPaths roda isolado do resto do frontmatter: os auxiliares ficam aqui dentro.
+  // A rota do arquivo traduzido precisa começar pelo prefixo do idioma (/en, /es, /fr, /de).
+  const param = (rota: string, idioma: IdiomaSite) => {
+    const pre = defDe(idioma).prefixo;
+    if (rota !== pre && !rota.startsWith(pre + '/')) throw new Error(`rota ${rota} (idioma ${idioma}) não começa por ${pre}`);
+    return rota.slice(pre.length + 1) || undefined;
+  };
+  const dedicadasPorChave = ['procedimentos', 'dr-martins', 'nossa-equipe', 'indicacoes', 'publicacoes'] as const;
+  const caminhos: { params: { idioma: string; rota: string | undefined }; props: { alvo: Alvo } }[] = [];
+
+  // Idiomas novos: tudo pelo template.
+  for (const idioma of NOVOS) {
+    const doIdioma = <T extends { data: { idioma: string; rascunho: boolean } }>(e: T) => e.data.idioma === idioma && !e.data.rascunho;
+    for (const c of ['home', 'contato', 'internacional'] as const) {
+      const e = (await getCollection(c, doIdioma))[0];
+      if (e) caminhos.push({ params: { idioma, rota: param(e.data.rota, idioma) }, props: { alvo: { tipo: c, idioma } } });
+    }
+    // As landings de país originais (rota na raiz, como a de da Alemanha) seguem na rota genérica da raiz.
+    // L1: as traduções de landing com o prefixo do idioma (/en/...) saem aqui, no layout Landing.
+    const comPrefixo = (r: string) => r === defDe(idioma).prefixo || r.startsWith(defDe(idioma).prefixo + '/');
+    for (const e of await getCollection('paginas', (x) => doIdioma(x) && (x.data.layout !== 'landing' || comPrefixo(x.data.rota)))) {
+      const chave = (dedicadasPorChave as readonly string[]).includes(e.data.chave) ? (e.data.chave as (typeof dedicadasPorChave)[number]) : undefined;
+      if (chave) caminhos.push({ params: { idioma, rota: param(e.data.rota, idioma) }, props: { alvo: { tipo: chave, idioma } } });
+      else if (e.data.layout === 'conteudo' || e.data.layout === 'landing') caminhos.push({ params: { idioma, rota: param(e.data.rota, idioma) }, props: { alvo: { tipo: 'generica', entrada: e } } });
+    }
+    const procs = (await getCollection('procedimentos', doIdioma)).sort((a, b) => a.data.ordem - b.data.ordem);
+    for (const proc of procs) caminhos.push({ params: { idioma, rota: param(proc.data.rota, idioma) }, props: { alvo: { tipo: 'procedimento', proc, todos: procs } } });
+    for (const tipoPost of ['noticia', 'artigo'] as const) {
+      const lista = await posts(idioma, tipoPost);
+      if (!lista.length) continue;
+      const base = defDe(idioma).listas[tipoPost];
+      caminhos.push({ params: { idioma, rota: param(base, idioma) }, props: { alvo: { tipo: 'lista', idioma, tipoPost, base, lista } } });
+      for (const post of lista) caminhos.push({ params: { idioma, rota: param(post.data.rotaOriginal, idioma) }, props: { alvo: { tipo: 'post', post, todos: lista } } });
+    }
+  }
+  return caminhos;
+}
+
+const { alvo } = Astro.props as { alvo: Alvo };
+---
+{alvo.tipo === 'generica' && (alvo.entrada.data.layout === 'landing' ? <Landing entrada={alvo.entrada} /> : <Conteudo entrada={alvo.entrada} />)}
+{alvo.tipo === 'home' && <RotaHome idioma={alvo.idioma} />}
+{alvo.tipo === 'contato' && <RotaContato idioma={alvo.idioma} />}
+{alvo.tipo === 'internacional' && <RotaInternacional idioma={alvo.idioma} />}
+{alvo.tipo === 'procedimentos' && <RotaListaProcedimentos idioma={alvo.idioma} />}
+{alvo.tipo === 'dr-martins' && <RotaMedico idioma={alvo.idioma} />}
+{alvo.tipo === 'nossa-equipe' && <RotaEquipe idioma={alvo.idioma} />}
+{alvo.tipo === 'indicacoes' && <RotaIndicacoes idioma={alvo.idioma} />}
+{alvo.tipo === 'publicacoes' && <RotaPublicacoes idioma={alvo.idioma} />}
+{alvo.tipo === 'procedimento' && <RotaProcedimento proc={alvo.proc} todos={alvo.todos} />}
+{alvo.tipo === 'post' && <Post post={alvo.post} todos={alvo.todos} />}
+{alvo.tipo === 'lista' && <Lista idioma={alvo.idioma} tipo={alvo.tipoPost} base={alvo.base} lista={alvo.lista} />}

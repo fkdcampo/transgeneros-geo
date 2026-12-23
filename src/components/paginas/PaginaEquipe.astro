@@ -1,0 +1,111 @@
+---
+// C4: /nossa-equipe e /it/il-nostro-team com as seções do Lovable (topo, texto, grade de cartões com foto,
+// diferenciais e contato). Dados da coleção equipe. C7b: o botão "Ver currículo completo" volta onde há
+// curriculo_texto (ver docs/qa/desvios-visuais-c7b.md). CFM: especialidade só junto do RQE (vem no registro).
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import CtaContato from './CtaContato.astro';
+import Icone from './Icone.astro';
+import Curriculo from './Curriculo.astro';
+import { blocos, secoes, so, imagemDe } from '../../lib/paginas/md';
+import { por } from '../../i18n/idiomas';
+
+interface Props { entrada: CollectionEntry<'paginas'> }
+const { entrada } = Astro.props;
+const d = entrada.data;
+const t = por(d.idioma, {
+  'pt-BR': { equipe: 'Nossa Equipe', ver: 'Ver currículo completo', ocultar: 'Ocultar currículo' },
+  it: { equipe: 'Il Nostro Team', ver: 'Vedi biografia completa', ocultar: 'Nascondi biografia' },
+  en: { equipe: 'Our Team', ver: 'View full bio', ocultar: 'Hide bio' },
+  es: { equipe: 'Nuestro Equipo', ver: 'Ver biografía completa', ocultar: 'Ocultar biografía' },
+  fr: { equipe: 'Notre Équipe', ver: 'Voir la biographie complète', ocultar: 'Masquer la biographie' },
+  de: { equipe: 'Unser Team', ver: 'Vollständige Biografie ansehen', ocultar: 'Biografie ausblenden' },
+});
+const r = secoes(blocos(entrada.body ?? '', entrada.data.idioma));
+const ps = so(r.antes, 'p');
+const soLinks = (h: string) => /^(<a [^>]*>[^<]*<\/a>)+$/.test(h);
+const links = ps.filter((p) => soLinks(p.html)).flatMap((p) => [...p.html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => ({ href: m[1], texto: m[2] })));
+const textos = ps.filter((p) => !soLinks(p.html));
+const sub = textos[0];
+const corpo = textos.slice(1);
+const equipe = (await getCollection('equipe', (e) => e.data.idioma === d.idioma))[0]?.data.itens ?? [];
+const dif = r.secoes[0];
+const difSec = dif ? secoes(dif.blocos, 3) : undefined;
+const icD = ['users', 'heart', 'award'];
+const bolhas = [[20, 10], [35, 20], [50, 30], [65, 40], [80, 50]];
+const caixa = 'container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl';
+---
+<section id="topo" class="relative py-20 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent"></div>
+  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    {bolhas.map(([l, t]) => <div class="absolute w-64 h-64 rounded-full bg-primary/5 blur-3xl" style={`left: ${l}%; top: ${t}%;`}></div>)}
+  </div>
+  <div class:list={[caixa, 'relative']}>
+    <div class="text-center max-w-5xl mx-auto">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"><Icone nome="users" class="w-4 h-4" />{t.equipe}</span>
+      <h1 class="heading-display mb-6">{d.h1}</h1>
+      {sub && <p class="text-body text-xl mb-8" set:html={sub.html} />}
+      <div class="flex flex-wrap justify-center gap-3">
+        {links.map((l, i) => <a class:list={['inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-colors', i === 0 ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'bg-secondary text-foreground hover:bg-accent']} href={l.href}><Icone nome={i === 0 ? 'stethoscope' : 'user-check'} class="w-4 h-4" />{l.texto}</a>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+{(d.resumo || corpo.length > 0) && (
+  <section class="py-16 bg-secondary/30">
+    <div class={caixa}><div class="max-w-5xl mx-auto text-center space-y-4">
+      {d.resumo && <p data-resumo class="text-lg lg:text-xl text-muted-foreground leading-relaxed">{d.resumo}</p>}
+      {!d.resumo && corpo.map((p) => <p class="text-lg lg:text-xl text-muted-foreground leading-relaxed" set:html={p.html} />)}
+    </div></div>
+  </section>
+)}
+
+<section class="section-medical scroll-mt-20" id="nossa-equipe">
+  <div class={caixa}>
+    <h2 class="sr-only">{t.equipe}</h2>
+    <ul class="grid sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-4 gap-6 lg:gap-8">
+      {equipe.map((m) => {
+        const img = m.foto ? imagemDe(m.foto) : undefined;
+        return (
+          <li data-membro class="bg-card rounded-2xl border shadow-sm overflow-hidden group">
+            <div class="flex flex-col">
+              <div class="w-full aspect-[3/4] bg-muted overflow-hidden relative flex-shrink-0">
+                {img && <Image src={img} alt={m.alt ?? m.nome} widths={[360, 540, 720]} sizes="(min-width: 768px) 600px, 92vw" class="w-full h-full object-cover" loading="lazy" />}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3 w-10 h-10 rounded-full gradient-gold flex items-center justify-center"><Icone nome="stethoscope" class="w-5 h-5 text-white" /></div>
+              </div>
+              <div class="p-6 flex-1">
+                <h3 class="font-display text-xl font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">{m.nome}</h3>
+                {m.registro && <p class="text-sm text-primary font-medium mb-2">{m.registro}</p>}
+                {m.curriculo_texto && <Curriculo texto={String(m.curriculo_texto)} ver={t.ver} ocultar={t.ocultar} />}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+{dif && difSec && (
+  <section class="section-medical bg-secondary/30" id="diferenciais">
+    <div class={caixa}>
+      <div class="text-center mb-12">
+        <h2 class="heading-section mb-4">{dif.titulo}</h2>
+        {so(difSec.antes, 'p').map((p) => <p class="text-body max-w-3xl mx-auto" set:html={p.html} />)}
+      </div>
+      <div class="grid sm:grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+        {difSec.secoes.map((c, i) => (
+          <div class="card-medical text-center h-full">
+            <div class="w-14 h-14 rounded-xl gradient-gold flex items-center justify-center mx-auto mb-6"><Icone nome={icD[i % 3]} class="w-7 h-7 text-white" /></div>
+            <h3 class="font-display text-lg font-semibold text-foreground mb-3">{c.titulo}</h3>
+            {so(c.blocos, 'p').map((p) => <p class="text-sm text-muted-foreground" set:html={p.html} />)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<CtaContato idioma={d.idioma} />

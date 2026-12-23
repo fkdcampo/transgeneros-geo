@@ -1,0 +1,21 @@
+---
+// I1: contato em qualquer idioma (pt-BR em /contato, it em /it/contatti, en/es/fr/de pelo template).
+// NAP e horário vêm de src/config/site.ts; título e descrição da coleção contato; textos de src/i18n/paginas.ts.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+// C4: visual do Lovable em PaginaContato.
+import PaginaContato from '../paginas/PaginaContato.astro';
+import { alternatesDe } from '../../lib/rotas-dedicadas';
+import { textosContato } from '../../i18n/paginas';
+import { por } from '../../i18n/idiomas';
+
+interface Props { idioma: string }
+const { idioma } = Astro.props;
+const entrada = (await getCollection('contato', (e) => e.data.idioma === idioma && !e.data.rascunho))[0];
+const pagina = entrada?.data;
+const textos = por(idioma, textosContato);
+const rota = pagina?.rota ?? '/contato';
+---
+<Base titulo={pagina?.titulo ?? textos.tituloReserva} descricao={pagina?.descricao ?? textos.descricaoReserva} idioma={idioma} rota={rota} alternates={alternatesDe(rota, idioma)} tipoPagina="ContactPage">
+  <PaginaContato idioma={idioma} t={textos} />
+</Base>

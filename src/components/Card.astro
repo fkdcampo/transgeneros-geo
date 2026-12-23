@@ -1,0 +1,9 @@
+---
+interface Props { titulo?: string; nivel?: 'h2' | 'h3'; class?: string }
+const { titulo, nivel = 'h3', class: classe = '' } = Astro.props;
+const Tag = nivel;
+---
+<article class:list={['rounded-[var(--radius)] border border-border bg-card p-6', classe]}>
+  {titulo && <Tag class="mb-2 text-xl">{titulo}</Tag>}
+  <div class="text-muted-foreground"><slot /></div>
+</article>

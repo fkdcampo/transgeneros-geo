@@ -1,0 +1,19 @@
+---
+// I1: página do Dr. Martins em qualquer idioma. Origem: bio da entrada paginas/dr-martins do idioma, registros,
+// formação, publicações, imprensa (só itens publicado: true) e perfis. Sem RQE: não leva título de especialidade.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { jsonldMedico } from '../../lib/jsonld';
+// C4: visual do Lovable em PaginaMedico.
+import PaginaMedico from '../paginas/PaginaMedico.astro';
+import { alternatesDe } from '../../lib/rotas-dedicadas';
+
+interface Props { idioma: string }
+const { idioma } = Astro.props;
+const entrada = (await getCollection('paginas', (e) => e.data.chave === 'dr-martins' && e.data.idioma === idioma && !e.data.rascunho))[0];
+const d = entrada.data;
+const jsonldPagina = [jsonldMedico((await getCollection('procedimentos', (e) => e.data.idioma === idioma && !e.data.rascunho)).sort((a, b) => a.id.localeCompare(b.id)).map((p) => p.data.nome), idioma)];
+---
+<Base titulo={d.titulo} descricao={d.descricao} idioma={idioma} rota={d.rota} alternates={alternatesDe(d.rota, idioma)} tipoPagina="ProfilePage" jsonld={jsonldPagina}>
+  <PaginaMedico entrada={entrada} />
+</Base>

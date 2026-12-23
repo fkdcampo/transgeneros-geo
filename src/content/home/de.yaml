@@ -1,0 +1,68 @@
+idioma: "de"
+rota: "/de"
+chave: "inicio"
+titulo: "Geschlechtsangleichung Blumenau | Transgender Center Brazil"
+descricao: "Klinik für geschlechtsangleichende Operationen in Blumenau, SC, mit Dr. José Carlos Martins Júnior (CRM/SC 18281). Für Patienten aus aller Welt."
+secoes:
+  abertura:
+    texto: "[Sprechstunden vor Ort in Lissabon: März 2027](/de/international#proximos)\n\n# Erleben Sie Ihre Trans Experience.\n\nGeschlechtsangleichende Operationen mit moderner robotergestützter Technologie\n\n[Termin vereinbaren](/de/kontakt)\n\nUnsere Eingriffe kennenlernen"
+  ausgewaehlte-videos:
+    rotulo: "Videos"
+    titulo: "Ausgewählte Videos"
+    texto: "Informative und aufklärende Inhalte über unsere Eingriffe"
+  hinweise-und-informationen:
+    rotulo: "Hinweise"
+    titulo: "Hinweise und Informationen"
+    texto: "Informative Artikel über Transgesundheit und Geschlechtstransition\n\n### Psychologische Unterstützung bei der Geschlechtstransition: Umfassender Leitfaden auf Grundlage internationaler Leitlinien\n\nUmfassender Leitfaden zur psychologischen Unterstützung bei der Geschlechtstransition auf Grundlage der internationalen Leitlinien SOC-8. Erfahren Sie, wann Sie psychologische Begleitung suchen sollten, was Sie von ihr erwarten können und wie Sie eine qualifizierte Fachperson auswählen.\n\nVollständigen Artikel lesen\n\n![Transgender Center Brazil: Empfang der Klinik](../../assets/origem/f1fddb9713f4_clinic-reception.png)"
+    imagens:
+      - src: "../../assets/origem/f1fddb9713f4_clinic-reception.png"
+        alt: "Transgender Center Brazil: Empfang der Klinik"
+  transgender-center-brazil:
+    rotulo: "Über uns"
+    titulo: "Transgender Center Brazil"
+    texto: "Dieses Projekt entstand, nachdem wir erkannt hatten, wie wichtig ein Team von Fachleuten ist, die bei Diagnose und Behandlung von trans Patientinnen und Patienten dieselbe Sprache sprechen.\n\nFachleute, die sich der Sache und dem Respekt gegenüber diesen Patientinnen und Patienten wirklich verpflichtet fühlen und die vor allem eine solide medizinische Ausbildung auf Grundlage internationaler Leitlinien mitbringen.\n\nMultidisziplinäres Team\n\nModerne robotergestützte Technologie\n\nMenschliche und ethische Betreuung\n\n[Unsere Geschichte kennenlernen](/de/ueber-uns)"
+  unsere-eingriffe:
+    titulo: "Unsere Eingriffe"
+    texto: "Sorgfalt bei geschlechtsangleichenden Operationen\n\n![Symbol für robotergestützte Chirurgie](../../assets/origem/3624831ba4bc_icon-robotic-surgery-DPwx5wuW.jpg)\n\n★ Im Fokus\n\n### Robotergestützte Peritoneal-Technik\n\nEine Technik, bei der das Bauchfell (Peritoneum) den Vaginalkanal auskleidet, mit natürlicher Befeuchtung, durch minimalinvasive robotergestützte Chirurgie.\n\n[Mehr erfahren](/de/peritoneale-geschlechtsangleichung)\n\n![Symbol für den Beginn der Transition](../../assets/origem/9f38026f7a25_icon-transition-WxrXH_P1.jpg)\n\n### Beginn der Transition\n\nMultidisziplinäre Begleitung zu Beginn der Geschlechtstransition, einschließlich Hormontherapie, psychologischer Begleitung und Vorbereitung auf die Operation.\n\n[Mehr erfahren](/de/eingriffe/beginn-der-transition)\n\n![Symbol für genitale Geschlechtsangleichung](../../assets/origem/657dfb07701c_icon-reassignment-CfJ4eDEo.jpg)\n\n### Genitale Geschlechtsangleichung\n\nEingriffe, die das äußere männliche Genital in ein weibliches umwandeln. Die sexuelle Empfindung ist ein wichtiges Ziel, ebenso wie die Bildung einer funktionsfähigen und ästhetisch ansprechenden Vagina.\n\n[Mehr erfahren](/de/eingriffe/geschlechtsangleichung)\n\n![Symbol für Gesichtsfeminisierung](../../assets/origem/05509993a14f_icon-facial-fem-P2zgRaoV.jpg)\n\n### Gesichtsfeminisierung\n\nEine Reihe chirurgischer und ästhetischer Eingriffe, die männliche Gesichtszüge verändern, sie weicher und harmonischer machen und so zu einem weiblicheren Erscheinungsbild beitragen.\n\n[Mehr erfahren](/de/eingriffe/gesichtsfeminisierung)\n\n![Symbol für Körperfeminisierung](../../assets/origem/8d2eb45d4cc0_icon-body-fem-Bp2mez5O.jpg)\n\n### Körperfeminisierung\n\nAnpassung des Körpers an das weibliche Geschlecht mit Techniken, die für jede Patientin individuell gewählt werden, darunter Brustimplantate, Eigenfetttransfer und Konturierung.\n\n[Mehr erfahren](/de/eingriffe/koerperfeminisierung)\n\n![Symbol für Stimmfeminisierung](../../assets/origem/e9ebf1f5868e_icon-voice-fem-D1DkIQKD.jpg)\n\n### Stimmfeminisierung\n\nChirurgischer Eingriff (Glottoplastik) zur Anhebung der stimmlichen Grundfrequenz, für eine weiblichere und natürliche Stimme.\n\n[Mehr erfahren](/de/eingriffe/stimmfeminisierung)\n\n![Symbol für Gesichtsmaskulinisierung](../../assets/origem/f90fc487e442_icon-facial-masc-Ck2sA7m1.jpg)\n\n### Gesichtsmaskulinisierung\n\nChirurgische und nichtchirurgische Eingriffe, um männliche Gesichtszüge bei trans Männern zu verfeinern und die Wirkung des Testosterons zu ergänzen.\n\n[Mehr erfahren](/de/eingriffe/gesichtsmaskulinisierung)\n\n![Symbol für maskulinisierende Mastektomie](../../assets/origem/ac1cf255f4b7_icon-mastectomy-C3U-u17b.jpg)\n\n### Maskulinisierende Mastektomie\n\nOperation zur Konturierung des Oberkörpers für eine männliche Brust. Sie ist der Eingriff, nach dem trans Männer am häufigsten fragen.\n\n[Mehr erfahren](/de/eingriffe/maskulinisierende-mastektomie)\n\n[Unsere Eingriffe kennenlernen](/de/eingriffe)"
+    imagens:
+      - src: "../../assets/origem/3624831ba4bc_icon-robotic-surgery-DPwx5wuW.jpg"
+        alt: "Symbol für robotergestützte Chirurgie"
+      - src: "../../assets/origem/9f38026f7a25_icon-transition-WxrXH_P1.jpg"
+        alt: "Symbol für den Beginn der Transition"
+      - src: "../../assets/origem/657dfb07701c_icon-reassignment-CfJ4eDEo.jpg"
+        alt: "Symbol für genitale Geschlechtsangleichung"
+      - src: "../../assets/origem/05509993a14f_icon-facial-fem-P2zgRaoV.jpg"
+        alt: "Symbol für Gesichtsfeminisierung"
+      - src: "../../assets/origem/8d2eb45d4cc0_icon-body-fem-Bp2mez5O.jpg"
+        alt: "Symbol für Körperfeminisierung"
+      - src: "../../assets/origem/e9ebf1f5868e_icon-voice-fem-D1DkIQKD.jpg"
+        alt: "Symbol für Stimmfeminisierung"
+      - src: "../../assets/origem/f90fc487e442_icon-facial-masc-Ck2sA7m1.jpg"
+        alt: "Symbol für Gesichtsmaskulinisierung"
+      - src: "../../assets/origem/ac1cf255f4b7_icon-mastectomy-C3U-u17b.jpg"
+        alt: "Symbol für maskulinisierende Mastektomie"
+  moderne-technologie-bei-geschlechtsangleichenden-operationen:
+    rotulo: "Robotergestützte Chirurgie"
+    titulo: "Moderne Technologie bei geschlechtsangleichenden Operationen"
+    texto: "Das Transgender Center Brazil bietet robotergestützte Genitalchirurgie an.\n\n#### Geringes Gewebetrauma\n\nKleine, minimalinvasive Schnitte\n\n[Mehr über robotergestützte Chirurgie](/de/peritoneale-geschlechtsangleichung)\n\n![Ich Liebe Blumenau: Rathaus](../../assets/origem/3a6a51564dfa_blumenau-1.jpg)\n\nBlumenau, SC\n\nSüdbrasilien • Europäisches Erbe\n\n![Deutsche Häuser im Zentrum von Blumenau](../../assets/origem/ea143ac58bfa_blumenau-2.webp)\n\nBlumenau, SC\n\nSüdbrasilien • Europäisches Erbe\n\n![Luftaufnahme von Blumenau](../../assets/origem/2554365d3845_blumenau-3.webp)\n\nBlumenau, SC\n\nSüdbrasilien • Europäisches Erbe\n\n![Panorama von Blumenau mit dem Fluss Itajaí-Açu](../../assets/origem/3583c2ab74b5_blumenau-4.jpg)\n\nBlumenau, SC\n\nSüdbrasilien • Europäisches Erbe\n\n![Fachwerkarchitektur in Blumenau](../../assets/origem/a32213e49967_blumenau-5.jpg)\n\nBlumenau, SC\n\nSüdbrasilien • Europäisches Erbe\n\nBlumenau, SC\n\nSüdbrasilien • Europäisches Erbe"
+    imagens:
+      - src: "../../assets/origem/3a6a51564dfa_blumenau-1.jpg"
+        alt: "Ich Liebe Blumenau: Rathaus"
+      - src: "../../assets/origem/ea143ac58bfa_blumenau-2.webp"
+        alt: "Deutsche Häuser im Zentrum von Blumenau"
+      - src: "../../assets/origem/2554365d3845_blumenau-3.webp"
+        alt: "Luftaufnahme von Blumenau"
+      - src: "../../assets/origem/3583c2ab74b5_blumenau-4.jpg"
+        alt: "Panorama von Blumenau mit dem Fluss Itajaí-Açu"
+      - src: "../../assets/origem/a32213e49967_blumenau-5.jpg"
+        alt: "Fachwerkarchitektur in Blumenau"
+  ihre-genesung-im-sueden-brasiliens:
+    rotulo: "Blumenau kennenlernen"
+    titulo: "Ihre Genesung im Süden Brasiliens"
+    texto: "Blumenau im Süden Brasiliens bietet eine ruhige Umgebung für Ihre Genesung nach der Operation.\n\nSicherheit und Ordnung\n\nEuropäisches Erbe (deutsch und italienisch)\n\nSauberkeit und gut ausgebaute Infrastruktur\n\nKomfort für eine ruhige Genesung\n\n[Die Stadt Blumenau kennenlernen](https://pt.wikipedia.org/wiki/Blumenau)"
+  ihr-weg-mit-uns:
+    titulo: "Ihr Weg mit uns"
+    texto: "Schritt für Schritt für internationale Patientinnen und Patienten\n\n1\n\n#### Erster Kontakt online\n\nErste Einschätzung und Klärung Ihrer Fragen\n\n2\n\n#### Ärztliche Untersuchung\n\nIndividuelle Operationsplanung\n\n3\n\n#### Vorbereitung vor der Operation\n\nHinweise und notwendige Untersuchungen\n\n4\n\n#### Reise nach Brasilien\n\nAnkunft in Blumenau mit umfassender Unterstützung\n\n5\n\n#### Robotergestützte Operation\n\nEingriff mit moderner Technologie\n\n6\n\n#### Genesung nach der Operation\n\nBetreuung rund um die Uhr\n\n7\n\n#### Rückreise und Nachsorge\n\nTelemedizin und fortlaufende Begleitung"
+  erfahrungsberichte:
+    titulo: "Erfahrungsberichte"
+    texto: "Geschichten von Veränderung und Lebensfreude"

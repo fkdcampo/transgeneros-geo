@@ -1,0 +1,6 @@
+---
+import Lista from '../blog/_Lista.astro';
+import { posts } from '../blog/_dados';
+const lista = await posts('pt-BR', 'artigo');
+---
+<Lista idioma="pt-BR" tipo="artigo" base="/artigos" lista={lista} />

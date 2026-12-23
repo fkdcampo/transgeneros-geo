@@ -1,0 +1,20 @@
+---
+// C4: vídeo de página como no Lovable, leve: preload="none" e pôster. Com `automatico` (robótica no
+// Lovable: autoplay, mudo, em loop), o arquivo só carrega e toca quando o vídeo entra na tela; sem ele
+// (voz), só no play.
+interface Props { src: string; poster: string; class?: string; automatico?: boolean; titulo: string }
+const { src, poster, class: classe = '', automatico = false, titulo } = Astro.props;
+---
+<video class={classe} controls playsinline preload="none" poster={poster} aria-label={titulo} muted={automatico} loop={automatico} data-video-auto={automatico ? '' : undefined}>
+  <source src={src} type="video/mp4" />
+</video>
+<script>
+  const vs = document.querySelectorAll<HTMLVideoElement>('video[data-video-auto]');
+  if (vs.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) { v.muted = true; v.play().catch(() => {}); } else if (!v.paused) v.pause();
+    }), { threshold: 0.25 });
+    vs.forEach((v) => io.observe(v));
+  }
+</script>

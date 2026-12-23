@@ -1,0 +1,36 @@
+---
+// T14: layout `conteudo`. C4: cada página com desenho próprio no Lovable usa o seu template
+// (src/components/paginas); as demais usam o template de texto. SEO e JSON-LD seguem daqui.
+import { render, type CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import { jsonldFaq } from '../lib/jsonld';
+import { alternatesDe } from '../lib/rotas-dedicadas';
+import PaginaSobre from '../components/paginas/PaginaSobre.astro';
+import PaginaRobotica from '../components/paginas/PaginaRobotica.astro';
+import HeroPagina from '../components/paginas/HeroPagina.astro';
+import FaqPagina from '../components/paginas/FaqPagina.astro';
+import CtaContato from '../components/paginas/CtaContato.astro';
+
+interface Props { entrada: CollectionEntry<'paginas'> }
+const { entrada } = Astro.props;
+const d = entrada.data;
+const { Content } = await render(entrada);
+const jsonldPagina = d.faq && d.faq.length > 0 ? [jsonldFaq(d.rota, d.faq)] : [];
+const template = d.chave === 'sobre' ? 'sobre' : d.chave === 'cirurgia-robotica' ? 'robotica' : 'texto';
+---
+<Base titulo={d.titulo} descricao={d.descricao} idioma={d.idioma} rota={d.rota} jsonld={jsonldPagina} alternates={alternatesDe(d.rota, d.idioma)}>
+  {template === 'sobre' && <PaginaSobre entrada={entrada} />}
+  {template === 'robotica' && <PaginaRobotica entrada={entrada} />}
+  {template === 'texto' && (
+    <>
+      <HeroPagina titulo={d.h1} texto={d.resumo} generica />
+      <section class="py-20" id="conteudo-pagina">
+        <div class="container-medical max-w-4xl">
+          <div class="article-content"><Content /></div>
+        </div>
+      </section>
+    </>
+  )}
+  {d.faq && d.faq.length > 0 && <FaqPagina itens={d.faq} idioma={d.idioma} />}
+  {template === 'texto' && <CtaContato idioma={d.idioma} />}
+</Base>

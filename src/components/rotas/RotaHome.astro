@@ -1,0 +1,22 @@
+---
+// I1: home em qualquer idioma (C3: layout do Lovable; texto da coleção home do idioma).
+import Base from '../../layouts/Base.astro';
+import Home from '../home/Home.astro';
+import HeroPreload from '../home/HeroPreload.astro';
+import { dadosHome } from '../home/conteudo';
+import { jsonldFaq } from '../../lib/jsonld';
+import { alternatesDe } from '../../lib/rotas-dedicadas';
+import type { IdiomaSite } from '../../i18n/idiomas';
+
+interface Props { idioma: IdiomaSite }
+const { idioma } = Astro.props;
+const dados = await dadosHome(idioma);
+const rota = dados.home.rota;
+const alternates = alternatesDe(rota, idioma);
+const faqHome = ((dados.home.secoes as Record<string, any>).faq?.itens ?? []) as { pergunta: string; resposta: string }[];
+const jsonldPagina = faqHome.length > 0 ? [jsonldFaq(rota, faqHome)] : [];
+---
+<Base titulo={dados.home.titulo} descricao={dados.home.descricao} idioma={idioma} rota={rota} alternates={alternates} tipoPagina="WebPage" jsonld={jsonldPagina}>
+  <HeroPreload slot="head" />
+  <Home dados={dados} idioma={idioma} />
+</Base>

@@ -1,0 +1,198 @@
+---
+// C4: Redesignação Sexual (pt e it) como no Lovable: coluna principal (procedimento, objetivos,
+// inversão peniana, cirurgia robótica, técnicas, escolha, Da Vinci) e barra lateral fixa.
+// Vídeos das técnicas robóticas em public/videos (VideoPagina).
+import Figura from '../Figura.astro';
+import Icone from '../Icone.astro';
+import { btnPadrao, btnPadraoLg } from '../classes';
+import { secoes as porNivel, so, type Bloco, type Secao } from '../../../lib/paginas/md';
+import VideoPagina from '../VideoPagina.astro';
+
+interface Props { secoes: Secao[] }
+const ss = Astro.props.secoes;
+const h2 = 'font-display text-2xl md:text-3xl font-bold text-foreground';
+const ehRotulo = (b?: Bloco) => b?.t === 'p' && b.texto.length < 40 && !/[.:]$/.test(b.texto);
+// Sobretítulo de cada seção = parágrafo curto no fim da seção anterior.
+const rotulo: string[] = ss.map(() => '');
+const blocosDe = ss.map((s, i) => {
+  const bs = [...s.blocos];
+  if (i < ss.length - 1 && ehRotulo(bs[bs.length - 1])) rotulo[i + 1] = (bs.pop() as { texto: string }).texto;
+  return bs;
+});
+const tipo = (s: Secao, bs: Bloco[]) => {
+  if (bs.some((b) => b.t === 'h' && b.n === 4)) return 'tecnica';
+  if (bs.some((b) => b.t === 'img' && /danesi/i.test(b.caminho))) return 'robotica';
+  if (bs.some((b) => b.t === 'img')) return 'inversao';
+  if (bs.some((b) => b.t === 'p' && /^\d+x$/i.test(b.texto))) return 'davinci';
+  if (bs.some((b) => b.t === 'h' && b.n === 3)) return 'escolha';
+  if (so(bs, 'ul').length && !so(bs, 'p').length) return 'objetivos';
+  return 'texto';
+};
+const partes = ss.map((s, i) => ({ s, bs: blocosDe[i], tipo: tipo(s, blocosDe[i]), rotulo: rotulo[i] }));
+let nTecnica = 0;
+const separaTags = (t: string) => t.split(/(?<=UFRGS)|(?<=[a-zà-ú])(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
+const icFeat = ['bot', 'shield', 'heart', 'zap'];
+const icP = ['ruler', 'droplets', 'bot', 'shield'];
+const icI = ['sparkles', 'heart', 'clock', 'zap'];
+// Barra lateral: o último h3 com lista (Por que nos escolher) e o link de consulta que vem depois.
+let lateral: { titulo: string; itens: string[]; link?: Extract<Bloco, { t: 'link' }> } | undefined;
+for (const p of partes) {
+  const i = p.bs.findIndex((b) => b.t === 'h' && b.n === 3 && p.bs.slice(p.bs.indexOf(b) + 1).some((x) => x.t === 'ul') && p.tipo === 'davinci');
+  if (i >= 0) {
+    const resto = p.bs.splice(i);
+    lateral = { titulo: (resto[0] as { texto: string }).texto, itens: so(resto, 'ul').flatMap((u) => u.itens), link: so(resto, 'link')[0] };
+  }
+}
+// Dados prontos por parte, para o template ficar só com condicionais.
+type Img = Extract<Bloco, { t: 'img' }>;
+const vistas = partes.map(({ s, bs, tipo: t, rotulo: rot }) => {
+  const base = { titulo: s.titulo, tipo: t, rotulo: rot, ps: so(bs, 'p') };
+  if (t === 'objetivos') return { ...base, itens: so(bs, 'ul').flatMap((u) => u.itens) };
+  if (t === 'inversao') { const sub = porNivel(bs, 3); return { ...base, ps: so(sub.antes, 'p'), subs: sub.secoes.map((x) => ({ titulo: x.titulo, imgs: so(x.blocos, 'img') })) }; }
+  if (t === 'robotica') {
+    const iImg = bs.findIndex((b) => b.t === 'img');
+    const feats = porNivel(bs.slice(0, iImg), 3);
+    const doc = bs.slice(iImg);
+    const docPs = so(doc, 'p');
+    return { ...base, link: so(bs, 'link')[0], ps: so(feats.antes, 'p'), feats: feats.secoes.map((f) => ({ titulo: f.titulo, ps: so(f.blocos, 'p') })),
+      foto: doc[0] as Img, nome: (doc.find((b) => b.t === 'h') as { texto: string } | undefined)?.texto ?? '', selo: docPs[0]?.texto ?? '', bio: docPs[1], tags: docPs[2] ? separaTags(docPs[2].texto) : [] };
+  }
+  if (t === 'tecnica') { const sub = porNivel(bs, 4); return { ...base, escura: nTecnica++ % 2 === 1, ps: so(sub.antes, 'p'), feats: sub.secoes.map((f) => ({ titulo: f.titulo, ps: so(f.blocos, 'p') })) }; }
+  if (t === 'escolha') { const sub = porNivel(bs, 3); return { ...base, ps: so(sub.antes, 'p'), cols: sub.secoes.map((c) => ({ titulo: c.titulo, itens: so(c.blocos, 'ul').flatMap((u) => u.itens) })) }; }
+  if (t === 'davinci') {
+    const ps = so(bs, 'p'); const nums: { n: string; l: string }[] = [];
+    for (let i = 1; i + 1 < ps.length; i += 2) nums.push({ n: ps[i].texto, l: ps[i + 1].texto });
+    return { ...base, ps: ps.slice(0, 1), nums, link: so(bs, 'link')[0] };
+  }
+  return base;
+}) as any[];
+
+---
+<section class="py-20" id="conteudo">
+  <div class="container-medical">
+    <div class="grid lg:grid-cols-3 gap-12">
+      <div class="lg:col-span-2 space-y-12">
+        {vistas.map((v) => (
+          <>
+            {v.tipo === 'texto' && (
+              <div>
+                <h2 class:list={[h2, 'mb-6']}>{v.titulo}</h2>
+                {v.ps.map((p: any, i: number) => <p class:list={['text-muted-foreground leading-relaxed', i < v.ps.length - 1 && 'mb-4']} set:html={p.html} />)}
+              </div>
+            )}
+            {v.tipo === 'objetivos' && (
+              <div>
+                <h2 class:list={[h2, 'mb-6']}>{v.titulo}</h2>
+                <ul class="space-y-4">{v.itens.map((x: string) => <li class="flex items-start gap-3"><Icone nome="circle-check" class="h-6 w-6 text-primary flex-shrink-0 mt-0.5" /><span class="text-muted-foreground" set:html={x} /></li>)}</ul>
+              </div>
+            )}
+            {v.tipo === 'inversao' && (
+              <div class="space-y-8">
+                <h2 class={h2}>{v.titulo}</h2>
+                {v.ps.map((p: any) => <p class="text-muted-foreground leading-relaxed" set:html={p.html} />)}
+                {v.subs.map((x: any) => (
+                  <div>
+                    <h3 class="font-display text-xl font-semibold text-foreground mb-6">{x.titulo}</h3>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                      {x.imgs.map((im: Img) => <Figura img={im.img} alt={im.alt} class="rounded-xl overflow-hidden border shadow-sm bg-card" sizes="(min-width: 1024px) 380px, 92vw" />)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {v.tipo === 'robotica' && (
+              <div class="bg-gradient-to-br from-primary/5 to-secondary/5 p-8 rounded-2xl border">
+                <div class="flex items-center gap-4 mb-6 flex-wrap">
+                  <h2 class={h2}>{v.titulo}</h2>
+                  {v.link && <a class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors" href={v.link.href}>{v.link.texto}<Icone nome="arrow-right" class="h-3.5 w-3.5" /></a>}
+                </div>
+                {v.ps.map((p: any) => <p class="text-muted-foreground leading-relaxed mb-8" set:html={p.html} />)}
+                <div class="grid sm:grid-cols-2 gap-6">
+                  {v.feats.map((f: any, i: number) => (
+                    <div class="flex gap-4">
+                      <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center flex-shrink-0"><Icone nome={icFeat[i % 4]} class="h-6 w-6 text-white" /></div>
+                      <div>
+                        <h3 class="font-semibold text-foreground mb-1">{f.titulo}</h3>
+                        {f.ps.map((p: any) => <p class="text-sm text-muted-foreground" set:html={p.html} />)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {v.tipo === 'robotica' && (
+              <div class="bg-card p-6 md:p-8 rounded-2xl border shadow-sm">
+                <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+                  <Figura img={v.foto?.img} alt={v.foto?.alt ?? ''} class="w-32 h-40 sm:w-40 sm:h-52 rounded-xl overflow-hidden border-2 border-primary/40 flex-shrink-0" imgClass="w-full h-full object-cover object-top" sizes="160px" />
+                  <div>
+                    {v.selo && <span class="text-primary font-medium text-xs uppercase tracking-wider mb-2 block">{v.selo}</span>}
+                    <h3 class="font-display text-xl md:text-2xl font-bold text-foreground mb-3">{v.nome}</h3>
+                    {v.bio && <p class="text-sm text-muted-foreground leading-relaxed mb-3" set:html={v.bio.html} />}
+                    <div class="flex gap-3 flex-wrap">{v.tags.map((x: string) => <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">{x}</span>)}</div>
+                  </div>
+                </div>
+              </div>
+            )}
+            {v.tipo === 'tecnica' && (
+              <div class:list={['space-y-6', v.escura && 'bg-foreground text-background p-6 md:p-8 rounded-2xl']}>
+                {v.rotulo && <span class="text-primary font-medium text-xs uppercase tracking-wider">{v.rotulo}</span>}
+                <h2 class={v.escura ? 'font-display text-2xl md:text-3xl font-bold' : h2}>{v.titulo}</h2>
+                {v.ps.map((p: any) => <p class={v.escura ? 'text-background/80 leading-relaxed' : 'text-muted-foreground leading-relaxed'} set:html={p.html} />)}
+                <div class="grid sm:grid-cols-2 gap-4">
+                  {v.feats.map((f: any, i: number) => (
+                    <div class={v.escura ? 'flex gap-3 p-4 rounded-xl bg-background/10' : 'flex gap-3 p-4 rounded-xl bg-primary/5 border border-primary/10'}>
+                      <div class:list={['w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0', v.escura ? 'bg-primary/20' : 'bg-primary/10']}><Icone nome={(v.escura ? icI : icP)[i % 4]} class="h-5 w-5 text-primary" /></div>
+                      <div>
+                        <h3 class:list={['font-semibold mb-1 text-sm', v.escura ? 'text-background' : 'text-foreground']}>{f.titulo}</h3>
+                        {f.ps.map((p: any) => <p class:list={['text-xs leading-relaxed', v.escura ? 'text-background/70' : 'text-muted-foreground']} set:html={p.html} />)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div class="aspect-[9/16] max-h-[450px] mx-auto rounded-xl overflow-hidden border border-primary/30 shadow-lg bg-black">
+                  {v.escura ? <VideoPagina src="/videos/vaginoplastia-intestinal-robotica.mp4" poster="/videos/vaginoplastia-intestinal-robotica.jpg" class="w-full h-full object-contain" automatico titulo={v.titulo} /> : <VideoPagina src="/videos/vaginoplastia-peritoneal-robotica.mp4" poster="/videos/vaginoplastia-peritoneal-robotica.jpg" class="w-full h-full object-contain" automatico titulo={v.titulo} />}
+                </div>
+              </div>
+            )}
+            {v.tipo === 'escolha' && (
+              <div class="space-y-6">
+                <h2 class:list={[h2, 'text-center']}>{v.titulo}</h2>
+                {v.ps.map((p: any) => <p class="text-muted-foreground text-center max-w-2xl mx-auto" set:html={p.html} />)}
+                <div class="grid sm:grid-cols-2 gap-6">
+                  {v.cols.map((c: any, i: number) => (
+                    <div class="bg-card p-6 rounded-xl border shadow-sm">
+                      <h3 class="font-display text-lg font-bold text-foreground mb-4 flex items-center gap-2"><Icone nome={i === 0 ? 'bot' : 'sparkles'} class="h-5 w-5 text-primary" />{c.titulo}</h3>
+                      <ul class="space-y-3">{c.itens.map((x: string) => <li class="flex items-start gap-2"><Icone nome="circle-check" class="h-4 w-4 text-primary flex-shrink-0 mt-0.5" /><span class="text-sm text-muted-foreground" set:html={x} /></li>)}</ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {v.tipo === 'davinci' && (
+              <div class="bg-card/50 p-6 md:p-8 rounded-2xl border text-center">
+                {v.rotulo && <span class="text-primary font-medium text-xs uppercase tracking-wider mb-3 block">{v.rotulo}</span>}
+                <h2 class:list={[h2, 'mb-4']}>{v.titulo}</h2>
+                {v.ps.map((p: any) => <p class="text-muted-foreground leading-relaxed mb-8 max-w-2xl mx-auto" set:html={p.html} />)}
+                <div class="grid grid-cols-3 gap-6">
+                  {v.nums.map((n: any) => <div><div class="text-3xl font-bold text-primary mb-1">{n.n}</div><p class="text-sm text-muted-foreground">{n.l}</p></div>)}
+                </div>
+                {v.link && <a class:list={[btnPadraoLg, 'btn-medical mt-8']} href={v.link.href}>{v.link.texto}<Icone nome="arrow-right" class="h-4 w-4 ml-2" /></a>}
+              </div>
+            )}
+          </>
+        ))}
+      </div>
+      <div class="space-y-8">
+        {lateral && (
+          <div class="bg-card p-6 rounded-xl border shadow-sm sticky top-32">
+            <h3 class="font-display text-xl font-semibold text-foreground mb-4">{lateral.titulo}</h3>
+            <ul class="space-y-3 mb-8">
+              {lateral.itens.map((x) => <li class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-primary"></div><span class="text-sm text-muted-foreground" set:html={x} /></li>)}
+            </ul>
+            {lateral.link && <a class:list={[btnPadrao, 'btn-medical w-full']} href={lateral.link.href}>{lateral.link.texto}</a>}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

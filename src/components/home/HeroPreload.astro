@@ -1,0 +1,7 @@
+---
+// C7a: preload da imagem LCP do hero, para o slot head do Base. Uma por faixa de tela, como o <picture>.
+import { fontesHero, telaCelular, telaComputador } from './heroFundo';
+const f = await fontesHero();
+---
+<link rel="preload" as="image" type="image/avif" media={telaCelular} imagesrcset={f.celAvif} imagesizes="100vw" fetchpriority="high" />
+<link rel="preload" as="image" type="image/avif" media={telaComputador} imagesrcset={f.pcAvif} imagesizes="100vw" fetchpriority="high" />

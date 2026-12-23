@@ -1,0 +1,13 @@
+node_modules
+dist
+.vercel
+.env*
+.astro
+lighthouse.json
+test-results
+playwright-report
+
+# Comparacao visual: so o indice e o resumo entram no git
+docs/qa/visual/*
+!docs/qa/visual/index.html
+!docs/qa/visual/resumo.json

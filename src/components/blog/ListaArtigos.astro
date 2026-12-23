@@ -1,0 +1,46 @@
+---
+// C5: listagem de artigos igual à página Artigos do Lovable (hero em gradiente e grade de cartões).
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { rotulos, dataLonga } from './textos';
+import { type Post, type Idioma, rotaPost, h1Post, altCapa } from '../../pages/blog/_dados';
+
+interface Props { idioma: Idioma; itens: Post[] }
+const { idioma, itens } = Astro.props;
+const t = rotulos[idioma];
+---
+<div class="pt-24 pb-16">
+  <section class="bg-gradient-to-br from-primary/5 via-background to-secondary/10 py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">{t.h1Artigos}</h1>
+        <p class="text-lg text-muted-foreground">{t.introArtigos}</p>
+      </div>
+    </div>
+  </section>
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {itens.map((p, i) => (
+          <li data-item-lista>
+            <a href={rotaPost(p)} class="block h-full">
+              <div class="rounded-lg border bg-card text-card-foreground shadow-sm h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group">
+                {p.data.capa && (
+                  <div class="aspect-video overflow-hidden rounded-t-lg">
+                    <Image src={p.data.capa} alt={altCapa(p)} widths={[400, 800]} sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading={i < 3 ? 'eager' : 'lazy'} />
+                  </div>
+                )}
+                <div class="p-6">
+                  <div class="flex items-center gap-2 text-sm text-muted-foreground mb-3"><Icone nome="calendario" />{dataLonga(p.data.data, idioma)}</div>
+                  <h2 class="text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">{h1Post(p)}</h2>
+                  <p class="text-muted-foreground text-sm mb-4 line-clamp-3">{p.data.descricao}</p>
+                  <div class="flex items-center text-primary font-medium text-sm group-hover:gap-2 transition-all">{t.lerArtigo} <Icone nome="seta" class="w-4 h-4 ml-1" /></div>
+                </div>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</div>

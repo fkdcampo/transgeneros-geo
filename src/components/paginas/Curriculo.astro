@@ -1,0 +1,42 @@
+---
+// C7b: currículo expansível dos cartões (OurTeam e SupportTeamSection do Lovable). Botão com
+// aria-expanded e painel que abre e fecha com altura animada; o chevron gira 180 graus.
+import Icone from './Icone.astro';
+interface Props { texto: string; ver: string; ocultar: string; variante?: 'equipe' | 'apoio' }
+const { texto, ver, ocultar, variante = 'equipe' } = Astro.props;
+const id = `cv-${Math.random().toString(36).slice(2, 10)}`;
+const apoio = variante === 'apoio';
+---
+<div data-curriculo>
+  <button type="button" aria-expanded="false" aria-controls={id} data-ver={ver} data-ocultar={ocultar} class:list={['flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors w-full justify-between py-2 border-t border-border/50', apoio && 'mt-3']}>
+    <span class="font-medium">{ver}</span>
+    <span class="cv-seta" aria-hidden="true"><Icone nome="chevron-down" class="w-4 h-4" /></span>
+  </button>
+  <div id={id} class="cv-painel overflow-hidden" hidden>
+    <div class="cv-dentro">
+      <div class={apoio ? 'pt-2' : 'pt-4'}><p class="text-sm text-muted-foreground leading-relaxed">{texto}</p></div>
+    </div>
+  </div>
+</div>
+<style>
+  .cv-seta { display: inline-flex; transition: transform 0.3s; }
+  [aria-expanded='true'] .cv-seta { transform: rotate(180deg); }
+  .cv-painel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.3s ease-in-out, opacity 0.3s ease-in-out; }
+  .cv-painel.aberto { grid-template-rows: 1fr; opacity: 1; }
+  .cv-dentro { min-height: 0; overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .cv-seta, .cv-painel { transition: none; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-curriculo]').forEach((el) => {
+    const b = el.querySelector('button')!;
+    const p = el.querySelector<HTMLElement>('.cv-painel')!;
+    const rot = b.querySelector('span')!;
+    b.addEventListener('click', () => {
+      const abrir = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(abrir));
+      rot.textContent = (abrir ? b.dataset.ocultar : b.dataset.ver) ?? '';
+      if (abrir) { p.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('aberto'))); }
+      else { p.classList.remove('aberto'); setTimeout(() => { if (b.getAttribute('aria-expanded') === 'false') p.hidden = true; }, 300); }
+    });
+  });
+</script>

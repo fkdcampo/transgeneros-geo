@@ -1,0 +1,8 @@
+---
+// C4: ícone lucide pelo nome, com o mesmo SVG do Lovable.
+import { icones } from './icones';
+interface Props { nome: string; class?: string }
+const { nome, class: classe = '' } = Astro.props;
+const corpo = icones[nome] ?? '';
+---
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class:list={[`lucide lucide-${nome}`, classe]} set:html={corpo} />

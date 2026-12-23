@@ -1,0 +1,122 @@
+---
+// T19: publicações e imprensa. Dados em src/content/publicacoes e src/content/imprensa.
+// I1: em qualquer idioma; a rota vem da entrada paginas (chave publicacoes) do idioma.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { textosPublicacoes } from '../../i18n/paginas';
+import { defDe, por, NOVOS, type IdiomaSite } from '../../i18n/idiomas';
+import { alternatesDe } from '../../lib/rotas-dedicadas';
+import { jsonldPublicacoes } from '../../lib/jsonld';
+import { Image } from 'astro:assets';
+import CtaContato from '../paginas/CtaContato.astro';
+import Icone from '../paginas/Icone.astro';
+import capaLivro from '../../assets/origem/8bc02b44edf6_1770417809789-7fbh28.jpg';
+
+interface Props { idioma?: string }
+const idioma = Astro.props.idioma ?? 'pt-BR';
+const entradaPagina = (await getCollection('paginas', (e) => e.data.chave === 'publicacoes' && e.data.idioma === idioma && !e.data.rascunho))[0]?.data;
+const rota = entradaPagina?.rota ?? '/publicacoes';
+
+const t0 = por(idioma, textosPublicacoes);
+// pt-BR e it mantêm o título de interface; nos idiomas novos vale o título do arquivo traduzido.
+const t = NOVOS.includes(idioma as IdiomaSite) && entradaPagina ? { ...t0, titulo: entradaPagina.titulo, descricao: entradaPagina.descricao } : t0;
+
+const pub = (await getCollection('publicacoes', (e) => e.data.idioma === idioma))[0]?.data.itens ?? [];
+const artigos = pub.filter((p) => p.tipo === 'artigo');
+const livros = pub.filter((p) => p.tipo === 'livro');
+const anos = [...new Set(artigos.map((a) => a.ano))].sort((a, b) => b - a);
+const imprensaColecao = (await getCollection('imprensa', (e) => e.data.idioma === idioma && e.data.publicado))[0]?.data.itens ?? [];
+const imprensa = imprensaColecao.filter((m) => m.publicado === true).sort((a, b) => String(b.data).localeCompare(String(a.data)));
+const dataFmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(idioma === 'pt-BR' || idioma === 'it' ? idioma : defDe(idioma).locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
+// C4: visual do Lovable (topo, navegação por pílulas, cartões card-medical, contato). Sem a série da HBO
+// nem vídeos: o site novo não publica esse conteúdo.
+const jsonldPagina = jsonldPublicacoes(pub, idioma);
+---
+<Base titulo={t.titulo} descricao={t.descricao} idioma={idioma} rota={rota} alternates={alternatesDe(rota, idioma)} tipoPagina="CollectionPage" jsonld={jsonldPagina}>
+  <section id="topo" class="relative py-20 md:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent"></div>
+    <div class="container-medical relative">
+      <div class="text-center max-w-4xl mx-auto">
+        <span class="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">{t.selo}</span>
+        <h1 class="heading-display mb-6">{t.h1}</h1>
+        <p class="text-body text-xl">{t.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label={t.navegacao} class="sticky top-0 z-30 py-4 border-b border-border/50 bg-background/95 backdrop-blur-sm">
+    <div class="container-medical">
+      <div class="flex flex-wrap justify-center gap-3">
+        {[['#livros', t.livros], ['#artigos', t.artigos], ...(imprensa.length > 0 ? [['#imprensa', t.imprensa]] : [])].map(([h, r], i) => (
+          <a href={h} class:list={['px-4 py-2 rounded-full text-sm font-medium transition-colors', i === 0 ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:bg-primary/10 hover:text-primary']}>{r}</a>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <section id="livros" class="section-medical scroll-mt-20">
+    <div class="container-medical">
+      <h2 class="heading-section text-center mb-12">{t.livros}</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        {livros.map((l, i) => (
+          <div data-publicacao="livro" class="card-medical h-full">
+            <div class="flex items-start gap-4 mb-6">
+              <div class="p-3 rounded-lg bg-primary/10"><Icone nome="book" class="w-8 h-8 text-primary" /></div>
+              <div><h3 class="heading-subsection mb-2">{l.titulo}</h3></div>
+            </div>
+            {i === 0 && <div class="aspect-video bg-muted rounded-lg mb-6 overflow-hidden"><Image src={capaLivro} alt={l.titulo} widths={[480, 720]} sizes="(min-width: 768px) 600px, 92vw" class="w-full h-full object-cover" loading="lazy" /></div>}
+            <p class="text-body">{l.ano ? `${l.ano}. ` : ''}{l.isbn ? `ISBN ${l.isbn}` : t.isbn}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="artigos" class="section-medical scroll-mt-20">
+    <div class="container-medical">
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center gap-2 mb-4"><Icone nome="newspaper" class="w-6 h-6 text-primary" /><h2 class="heading-section">{t.artigos}</h2></div>
+      </div>
+      {anos.map((ano) => (
+        <div class="mb-10 max-w-4xl mx-auto">
+          <h3 class="heading-subsection mb-4">{ano}</h3>
+          <div class="grid gap-6 md:grid-cols-2">
+            {artigos.filter((a) => a.ano === ano).map((a) => (
+              <article data-publicacao="artigo" class="card-medical h-full">
+                <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-primary" data-rotulo>{a.rotulo === 'revisao' ? t.revisao : t.artigo}</p>
+                <h4 class="font-display text-lg font-semibold text-foreground">{a.titulo}</h4>
+                <p class="mt-2 text-sm text-muted-foreground">{a.revista}, {dataFmt(a.data)}</p>
+                <p class="mt-1 text-sm text-muted-foreground">{a.autores}</p>
+                <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {a.doi && <li><a class="text-primary underline" href={`https://doi.org/${a.doi}`} rel="noopener">DOI {a.doi}</a></li>}
+                  {a.doiEn && <li><a class="text-primary underline" href={`https://doi.org/${a.doiEn}`} rel="noopener">DOI {a.doiEn}</a></li>}
+                  {a.pmid && <li><a class="text-primary underline" href={`https://pubmed.ncbi.nlm.nih.gov/${a.pmid}/`} rel="noopener">PubMed {a.pmid}</a></li>}
+                  {!a.doi && a.link && <li><a class="text-primary underline" href={a.link} rel="noopener">{t.ler}</a></li>}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {imprensa.length > 0 && (
+    <section id="imprensa" class="section-medical scroll-mt-20">
+      <div class="container-medical">
+        <h2 class="heading-section text-center mb-12">{t.imprensa}</h2>
+        <ul class="flex flex-col gap-4 max-w-4xl mx-auto">
+          {imprensa.map((m) => (
+            <li data-imprensa class="bg-card rounded-xl border border-border/50 shadow-sm p-4 sm:p-5">
+              <p class="text-xs sm:text-sm text-muted-foreground">{m.veiculo}, {dataFmt(m.data)}</p>
+              <p class="mt-1.5 font-display font-semibold text-foreground"><a class="hover:text-primary underline" href={m.url} rel="noopener">{m.tema}</a></p>
+              {m.arquivo && <p class="mt-1 text-sm"><a class="text-primary underline" href={m.arquivo} rel="noopener">{t.arquivo}</a></p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaContato idioma={idioma} />
+</Base>

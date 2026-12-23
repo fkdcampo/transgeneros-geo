@@ -1,0 +1,11 @@
+---
+// Página de procedimento (pt-BR). Template em src/components/rotas/RotaProcedimento.astro (I1).
+import { getCollection } from 'astro:content';
+import RotaProcedimento from '../../components/rotas/RotaProcedimento.astro';
+
+export async function getStaticPaths() {
+  const procs = (await getCollection('procedimentos', (e) => e.data.idioma === 'pt-BR' && !e.data.rascunho)).sort((a, b) => a.data.ordem - b.data.ordem);
+  return procs.map((p) => ({ params: { slug: p.data.slug }, props: { proc: p, todos: procs } }));
+}
+---
+<RotaProcedimento {...Astro.props} />

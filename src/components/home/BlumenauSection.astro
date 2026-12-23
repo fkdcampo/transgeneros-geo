@@ -1,0 +1,76 @@
+---
+// C3: BlumenauSection do Lovable, com o carrossel de fotos (sem dependência: rolagem por transform).
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { btnBase, btnPrimario } from './classes';
+import type { DadosHome } from './conteudo';
+interface Props { dados: DadosHome }
+const { dados } = Astro.props;
+const b = dados.blumenau;
+const icones = ['shield', 'building', 'leaf', 'heart'];
+const seta = `${btnBase} border border-input hover:text-accent-foreground absolute h-8 w-8 rounded-full top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background`;
+---
+<section class="section-medical bg-gradient-to-br from-accent to-background" id="blumenau">
+  <div class="container-medical">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="relative order-2 lg:order-1">
+        <div class="relative w-full blumenau-carrossel" role="region" aria-roledescription="carousel" aria-label={b.titulo}>
+          <div class="overflow-hidden">
+            <div class="flex -ml-4 transition-transform duration-500" data-trilho>
+              {b.fotos.map((f, i) => (
+                <div role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${b.fotos.length}`} class="min-w-0 shrink-0 grow-0 basis-full pl-4">
+                  <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-border shadow-xl relative group">
+                    <Image src={f.imagem} alt={f.alt} widths={[400, 640, 900].filter((w) => w <= f.imagem.width).concat(f.imagem.width < 400 ? [f.imagem.width] : [])} sizes="(min-width: 1024px) 600px, 92vw" loading={f.imagem.width < 400 ? "eager" : "lazy"} fetchpriority={f.imagem.width < 400 ? "low" : undefined} decoding="async" class="w-full !h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                      <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <p class="font-display text-2xl font-semibold mb-1">{f.titulo}</p>
+                        <p class="text-white/80 text-sm">{f.texto}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <button type="button" data-anterior class={`${seta} left-4`}><Icone nome="arrow-left" class="h-4 w-4" /><span class="sr-only">{dados.rotulos.anterior}</span></button>
+          <button type="button" data-proxima class={`${seta} right-4`}><Icone nome="arrow-right" class="h-4 w-4" /><span class="sr-only">{dados.rotulos.proxima}</span></button>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <span class="text-primary font-medium text-sm uppercase tracking-wider mb-4 block">{b.rotulo}</span>
+        <h2 class="heading-section text-foreground mb-6">{b.titulo}</h2>
+        <p class="text-body mb-8">{b.texto}</p>
+        <div class="grid sm:grid-cols-2 gap-4 mb-10">
+          {b.itens.map((it, i) => (
+            <div class="flex items-center gap-3 p-4 rounded-lg bg-background border border-border">
+              <Icone nome={icones[i % icones.length]} class="h-5 w-5 text-primary flex-shrink-0" />
+              <span class="text-foreground text-sm font-medium">{it}</span>
+            </div>
+          ))}
+        </div>
+        <a href={b.botao.href} target="_blank" rel="noopener noreferrer" class={btnPrimario}>{b.botao.texto}<Icone nome="arrow-right" class="ml-2 h-5 w-5" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Carrossel em loop como o embla do Lovable: setas e avanço automático a cada 4 s.
+  document.querySelectorAll<HTMLElement>('.blumenau-carrossel').forEach((el) => {
+    const trilho = el.querySelector<HTMLElement>('[data-trilho]')!;
+    const total = trilho.children.length;
+    let i = 0;
+    const ir = (n: number) => { i = (n + total) % total; trilho.style.transform = `translate3d(-${i * 100}%, 0, 0)`; };
+    // Fotos fora da área visível do trilho nunca entram no lazy nativo; carrega quando o carrossel aparece.
+    new IntersectionObserver((es, o) => {
+      if (es.some((e) => e.isIntersecting)) { trilho.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; if (!im.complete) im.srcset = im.srcset; }); o.disconnect(); }
+    }, { rootMargin: '200px' }).observe(el);
+    el.querySelector('[data-anterior]')?.addEventListener('click', () => ir(i - 1));
+    el.querySelector('[data-proxima]')?.addEventListener('click', () => ir(i + 1));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let parado = false;
+      el.addEventListener('mouseenter', () => (parado = true));
+      el.addEventListener('mouseleave', () => (parado = false));
+      setInterval(() => { if (!parado && !document.hidden) ir(i + 1); }, 4000);
+    }
+  });
+</script>

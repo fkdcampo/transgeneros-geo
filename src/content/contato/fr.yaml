@@ -1,0 +1,14 @@
+idioma: "fr"
+rota: "/fr/contact"
+chave: "contato"
+titulo: "Contact et rendez-vous | Transgender Center Brazil"
+descricao: "Contactez Transgender Center Brazil sur WhatsApp au +55 47 99753-9629 ou par e-mail. Consultation sur place à Blumenau, SC, ou consultation en vidéo."
+secoes:
+  abertura:
+    texto: "Contact\n\n# Contactez-nous\n\nNous sommes là pour vous accompagner tout au long de votre parcours. Contactez-nous pour prendre rendez-vous ou poser vos questions."
+  contactez-nous-sur-whatsapp:
+    titulo: "Contactez-nous sur WhatsApp"
+    texto: "Choisissez l'option qui vous convient le mieux et échangez directement avec notre équipe\n\n### Questions\n\nPosez vos questions sur les interventions\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas%20sobre%20os%20procedimentos.)\n\n### Prendre rendez-vous\n\nPlanifiez votre consultation sur place\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20presencial.)\n\n### Consultation en vidéo\n\nConsultation en ligne pour les patientes et patients à distance\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20por%20v%C3%ADdeo.)\n\n### Contact général\n\nÉchangez directement avec notre équipe\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.)\n\n### Coordonnées\n\nTéléphone\n\n[+55 47 99753-9629](tel:+5547997539629)\n\nE-mail\n\n[clinicadr.martins@hotmail.com](mailto:clinicadr.martins@hotmail.com)\n\nAdresse\n\n[R. Armando Odebrecht, 70 - Salas 807-808 - Garcia, Blumenau - SC](https://maps.google.com/?q=R.+Armando+Odebrecht,+70+Garcia+Blumenau+SC)\n\nHoraires d'ouverture\n\nDu lundi au vendredi : de 8 h à 18 h (heure de Brasília)"
+  diretrizes-para-consulta-virtual:
+    titulo: "Règles de la consultation à distance"
+    texto: "Nous suivons les règles et recommandations du Conselho Federal de Medicina (Conseil fédéral de médecine du Brésil) et proposons des consultations en ligne avec la création d'un dossier médical électronique.\n\n[Prendre rendez-vous en vidéo](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20por%20v%C3%ADdeo.)"

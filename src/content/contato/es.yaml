@@ -1,0 +1,14 @@
+idioma: "es"
+rota: "/es/contacto"
+chave: "contato"
+titulo: "Contacto y citas | Transgender Center Brazil"
+descricao: "Habla con Transgender Center Brazil por WhatsApp al +55 47 99753-9629 o por correo electrónico. Consulta presencial en Blumenau, SC, o consulta por video."
+secoes:
+  apertura:
+    texto: "Contacto\n\n# Ponte en contacto\n\nEstamos aquí para ayudarte en tu camino. Escríbenos para agendar una consulta o resolver tus dudas."
+  contactanos-por-whatsapp:
+    titulo: "Contáctanos por WhatsApp"
+    texto: "Elige la opción que mejor se adapte a lo que necesitas y habla directamente con nuestro equipo\n\n### Dudas\n\nResuelve tus dudas sobre los procedimientos\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas%20sobre%20os%20procedimentos.)\n\n### Agendar consulta\n\nReserva tu consulta presencial\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20presencial.)\n\n### Consulta por video\n\nAtención en línea para pacientes a distancia\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20por%20v%C3%ADdeo.)\n\n### Contacto general\n\nHabla directamente con nuestro equipo\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.)\n\n### Información de contacto\n\nTeléfono\n\n[+55 47 99753-9629](tel:+5547997539629)\n\nCorreo electrónico\n\n[clinicadr.martins@hotmail.com](mailto:clinicadr.martins@hotmail.com)\n\nDirección\n\n[R. Armando Odebrecht, 70 - Salas 807-808 - Garcia, Blumenau - SC](https://maps.google.com/?q=R.+Armando+Odebrecht,+70+Garcia+Blumenau+SC)\n\nHorario de atención\n\nDe lunes a viernes: de 8:00 a 18:00"
+  pautas-para-la-consulta-virtual:
+    titulo: "Pautas para la consulta virtual"
+    texto: "Seguimos las normas y directrices del Consejo Federal de Medicina de Brasil (CFM) y realizamos consultas en línea con historia clínica electrónica.\n\n[Agendar consulta por video](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20por%20v%C3%ADdeo.)"

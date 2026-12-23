@@ -1,0 +1,409 @@
+---
+// C4: /internacional e /it/internazionale com as seções do Lovable, na mesma ordem: atendimentos fora do
+// Brasil (sem datas, sem "vagas limitadas" nem "esgotado"), faixas das unidades por país, atendimentos
+// anteriores, topo, serviços, por que o Brasil, dados reais, jornada, recuperação em Blumenau e avaliação.
+// Texto das coleções internacional e locais. Os vídeos em destaque (gêmeas) não entram aqui: a decisão da
+// cópia os limita à home e às landings. C7b: o carrossel de Blumenau volta (CarrosselBlumenau, 6 fotos, como no Lovable).
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import HeroPagina from './HeroPagina.astro';
+import Icone from './Icone.astro';
+import WhatsAppCta from '../WhatsAppCta.astro';
+import CarrosselBlumenau from '../landing/CarrosselBlumenau.astro';
+import blumenau6 from '../../assets/lovable/blumenau-6.jpg';
+import { btnPadraoLg, btnBase } from './classes';
+import { blocos, secoes, so, imagemDe, type Bloco } from '../../lib/paginas/md';
+import { agruparPorPais, nomePais } from '../../i18n/paises';
+import { por } from '../../i18n/idiomas';
+
+interface Props { idioma: string; h1: string; intro: string }
+const { idioma, h1, intro } = Astro.props;
+const pagina = (await getCollection('internacional', (e) => e.data.idioma === idioma))[0]?.data;
+const locais = (await getCollection('locais', (e) => e.data.idioma === idioma))[0]?.data.itens ?? [];
+const locaisPt = (await getCollection('locais', (e) => e.data.idioma === 'pt-BR'))[0]?.data.itens ?? [];
+const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+const ctaDe = (i: number, cidade: string) => `card_appointment_${slug(locaisPt[i]?.cidade ?? cidade)}`;
+const cards = locais.map((l, i) => ({ ...l, cta: ctaDe(i, l.cidade), img: l.imagem ? imagemDe(String(l.imagem)) : undefined }));
+const proximos = cards.filter((c) => c.status !== 'realizado');
+const realizados = cards.filter((c) => c.status === 'realizado');
+// Cidades agrupadas por país, com o nome do país no idioma da página.
+const proximosPorPais = agruparPorPais(proximos);
+const realizadosPorPais = agruparPorPais(realizados);
+const np = (p: string) => nomePais(p, idioma);
+const sec = Object.values(pagina?.secoes ?? {}) as { titulo?: string; rotulo?: string; texto?: string }[];
+const [, servicos, porque, realidade, , jornada, recup, avaliacao, unidades] = sec;
+const b = (s?: { texto?: string }) => blocos(s?.texto ?? '', idioma);
+const ps = (bs: Bloco[]) => so(bs, 'p');
+
+const srv = secoes(b(servicos), 3);
+const icSrv = ['plane', 'hotel', 'stethoscope', 'clock', 'globe', 'video'];
+const pq = secoes(b(porque), 3);
+const pqImg = so(b(porque), 'img')[0];
+const icPq = ['shield', 'heart', 'award'];
+
+const real = secoes(b(realidade), 3);
+const realPs = ps(real.antes);
+const stats: { n: string; l: string; s: string }[] = [];
+for (let i = 1; i + 2 < realPs.length + 1; i += 3) if (realPs[i + 2]) stats.push({ n: realPs[i].texto, l: realPs[i + 1].texto, s: realPs[i + 2].texto });
+const icStat = ['shield', 'building', 'stethoscope', 'trending-up'];
+const comp = real.secoes[0] ? secoes(real.secoes[0].blocos, 4) : undefined;
+const [idh, homic, fontes] = comp?.secoes ?? [];
+const par = (t: string) => { const m = t.match(/^(.*)\s(\S+)$/); return { nome: m?.[1] ?? t, v: m?.[2] ?? '' }; };
+const idhItens = idh ? ps(idh.blocos).map((p) => par(p.texto)) : [];
+const homItens = homic ? ps(homic.blocos).filter((p) => !/:/.test(p.texto)).map((p) => par(p.texto)) : [];
+const homFonte = homic ? ps(homic.blocos).find((p) => /:/.test(p.texto)) : undefined;
+const fontesLinks = fontes ? ps(fontes.blocos).flatMap((p) => [...p.html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => ({ href: m[1], t: m[2] }))) : [];
+const ehSc = (n: string) => /santa catarina/i.test(n);
+const num = (v: string) => parseFloat(v.replace(',', '.')) || 0;
+const maxIdh = Math.max(1, ...idhItens.map((x) => num(x.v)));
+const blu = real.secoes[1];
+const bluPs = blu ? ps(blu.blocos) : [];
+
+const jor = b(jornada);
+const passos = secoes(jor, 4);
+const jorSub = ps(passos.antes)[0];
+const etapas = passos.secoes.map((e) => ({ titulo: e.titulo, p: ps(e.blocos).find((p) => !/^\d+$/.test(p.texto) && !/Blumenau, SC|Sul do Brasil|Sud del Brasile|Southern Brazil|South of Brazil|Sur de Brasil|Sud du Brésil|Südbrasilien|Süden Brasiliens/.test(p.texto)) }));
+const icJor = ['message-circle', 'stethoscope', 'clipboard-check', 'plane', 'bot', 'heart', 'video'];
+const slidesBlu = so(jor, 'img').filter((x) => x.img).map((x) => ({ imagem: x.img!, alt: x.alt }));
+
+const legenda = ps(jor).filter((p) => !/^\d+$/.test(p.texto)).slice(-2);
+
+const rec = b(recup);
+const recPs = ps(rec);
+const recLink = so(rec, 'link')[0];
+
+const av = secoes(b(avaliacao), 3);
+
+const uni = b(unidades);
+type Unidade = { selo: string; titulo: string; flag?: Bloco; desc: string; links: { href: string; t: string }[] };
+const unis: Unidade[] = [];
+for (let i = 0; i < uni.length; i++) {
+  const x = uni[i];
+  if (x.t === 'h') {
+    const selo = uni[i - 1]?.t === 'p' ? (uni[i - 1] as { texto: string }).texto : '';
+    const desc = uni[i + 1]?.t === 'p' ? (uni[i + 1] as { texto: string }).texto : '';
+    const lk = uni[i + 2]?.t === 'p' ? [...(uni[i + 2] as { html: string }).html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => ({ href: m[1], t: m[2] })) : [];
+    // C8: o parser de md já transformou ![alt](caminho) em !<a href="caminho">alt</a> no html e em !alt no texto.
+    const flagM = x.html.match(/!<a href="([^"]+)"[^>]*>([^<]*)<\/a>/);
+    unis.push({ selo, titulo: (flagM ? x.texto.replace('!' + flagM[2], '') : x.texto).trim(), flag: flagM ? { t: 'img', alt: flagM[2], caminho: flagM[1], img: imagemDe(flagM[1]) } : undefined, desc, links: lk });
+  }
+}
+const estiloUni = [
+  { caixa: 'from-green-900 via-red-900 to-red-700', selo: 'bg-white/20 text-white', b1: 'bg-white text-green-700 hover:bg-white/90' },
+  { caixa: 'from-emerald-900 via-slate-800 to-rose-900', selo: 'bg-emerald-800/80 text-white', b1: 'bg-emerald-700 text-white hover:bg-emerald-800' },
+  { caixa: 'from-blue-900 via-slate-800 to-red-900', selo: 'bg-blue-800/80 text-white', b1: 'bg-blue-700 text-white hover:bg-blue-800' },
+  { caixa: 'from-red-900 via-amber-700 to-red-900', selo: 'bg-red-900/80 text-white', b1: 'bg-amber-500 text-zinc-900 hover:bg-amber-400 font-semibold' },
+  { caixa: 'from-zinc-950 via-red-900 to-amber-700', selo: 'bg-zinc-900/80 text-amber-400', b1: 'bg-amber-500 text-zinc-900 hover:bg-amber-400 font-semibold' },
+  { caixa: 'from-red-900 via-red-800 to-red-900', selo: 'bg-red-900/80 text-white', b1: 'bg-white text-red-900 hover:bg-white/90 font-semibold' },
+  { caixa: 'from-blue-950 via-red-900 to-blue-950', selo: 'bg-blue-900/80 text-white', b1: 'bg-white text-blue-950 hover:bg-white/90 font-semibold' },
+];
+const t = por(idioma, {
+  'pt-BR': { proximo: 'Onde atendemos', realizado: 'Atendimento Realizado', em: 'Atendimento em', agendar: 'Agendar Consulta', saber: 'Saber sobre próximas datas', anteriores: 'Atendimentos Anteriores', anterioresSub: 'Cidades e países onde já realizamos atendimentos', selo: 'Pacientes internacionais', lisboa: 'Atendimento em Lisboa', aval: 'Falar com a equipe internacional', blumenauAlt: 'Centro histórico de Blumenau à noite', anterior: 'Slide anterior', proximoSlide: 'Próximo slide' },
+  it: { proximo: 'Dove facciamo consulenze', realizado: 'Visita effettuata', em: 'Visite a', agendar: 'Prenota una visita', saber: 'Informazioni sulle prossime date', anteriores: 'Visite precedenti', anterioresSub: 'Città e paesi in cui abbiamo già effettuato visite', selo: 'Pazienti internazionali', lisboa: 'Visite a Lisbona', aval: 'Parla con il team internazionale', blumenauAlt: 'Centro storico di Blumenau di notte', anterior: 'Slide precedente', proximoSlide: 'Slide successiva' },
+  en: { proximo: 'Where we hold consultations', realizado: 'Consultation Held', em: 'Appointments in', agendar: 'Book a consultation', saber: 'Ask about upcoming dates', anteriores: 'Previous Appointments', anterioresSub: 'Cities and countries where we have already held consultations', selo: 'International patients', lisboa: 'Appointments in Lisbon', aval: 'Talk to the international team', blumenauAlt: 'Historic centre of Blumenau at night', anterior: 'Previous slide', proximoSlide: 'Next slide' },
+  es: { proximo: 'Dónde hacemos consultas', realizado: 'Consulta Realizada', em: 'Consultas en', agendar: 'Agendar consulta', saber: 'Saber sobre próximas fechas', anteriores: 'Consultas Anteriores', anterioresSub: 'Ciudades y países donde ya hemos realizado consultas', selo: 'Pacientes internacionales', lisboa: 'Consultas en Lisboa', aval: 'Hablar con el equipo internacional', blumenauAlt: 'Centro histórico de Blumenau de noche', anterior: 'Diapositiva anterior', proximoSlide: 'Diapositiva siguiente' },
+  fr: { proximo: 'Où nous consultons', realizado: 'Consultation Réalisée', em: 'Consultations à', agendar: 'Prendre rendez-vous', saber: 'Connaître les prochaines dates', anteriores: 'Consultations Précédentes', anterioresSub: 'Villes et pays où nous avons déjà réalisé des consultations', selo: 'Patients internationaux', lisboa: 'Consultations à Lisbonne', aval: "Parler avec l'équipe internationale", blumenauAlt: 'Centre historique de Blumenau la nuit', anterior: 'Diapositive précédente', proximoSlide: 'Diapositive suivante' },
+  de: { proximo: 'Wo wir beraten', realizado: 'Durchgeführter Termin', em: 'Termine in', agendar: 'Termin vereinbaren', saber: 'Nach nächsten Terminen fragen', anteriores: 'Frühere Termine', anterioresSub: 'Städte und Länder, in denen wir bereits Sprechstunden abgehalten haben', selo: 'Internationale Patientinnen und Patienten', lisboa: 'Termine in Lissabon', aval: 'Mit dem internationalen Team sprechen', blumenauAlt: 'Historisches Zentrum von Blumenau bei Nacht', anterior: 'Vorheriges Bild', proximoSlide: 'Nächstes Bild' },
+});
+slidesBlu.push({ imagem: blumenau6, alt: t.blumenauAlt });
+---
+<div id="cidades">
+  <section class="pt-28 pb-8" id="proximos">
+    <div class="container-medical"><div class="space-y-10">
+      {proximosPorPais.map((g, gi) => (
+      <div data-grupo-pais class="space-y-6">
+      <h2 class="font-display text-2xl md:text-3xl font-bold text-foreground">{np(g.pais)}</h2>
+      {g.itens.map((c, ii) => { const i = gi === 0 ? ii : ii + 1; return (
+        <div data-cidade={c.cidade} class:list={['relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20', i === 0 ? 'border border-primary ring-2 ring-primary/50' : 'border border-primary/30']}>
+          <div class="absolute inset-0 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5"></div>
+          <div class="relative z-10 grid lg:grid-cols-2 gap-0">
+            <div class="relative overflow-hidden group h-48 lg:h-auto lg:min-h-[280px]">
+              {c.img && <Image src={c.img} alt={String(c.alt ?? c.cidade)} widths={[480, 720]} sizes="(min-width: 1024px) 640px, 92vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading={i === 0 ? 'eager' : 'lazy'} />}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 text-white text-sm font-medium">{c.cidade}</span>
+            </div>
+            <div class="p-8 md:p-10">
+              <div class="flex flex-col h-full justify-between gap-6">
+                <div>
+                  <span class="inline-block px-3 py-1 bg-primary text-primary-foreground rounded-full text-xs font-semibold mb-4 uppercase tracking-wider">{t.proximo}</span>
+                  <h3 class="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">{c.cidade}</h3>
+                  <div class="flex items-center gap-3 text-foreground"><Icone nome="map-pin" class="h-5 w-5 text-primary" /><span class="font-medium">{c.cidade}, {np(c.pais)}</span></div>
+                  {c.data && <div class="flex items-center gap-3 text-foreground mt-3"><Icone nome="calendar" class="h-5 w-5 text-primary" /><span class="font-semibold">{String(c.data)}</span></div>}
+                </div>
+                <WhatsAppCta ctaId={c.cta} idioma={idioma} variante="nenhum" class={`${btnPadraoLg} btn-medical w-full sm:w-auto`}>{t.agendar}</WhatsAppCta>
+              </div>
+            </div>
+          </div>
+        </div>
+      );})}
+      </div>
+      ))}
+    </div></div>
+  </section>
+
+  {unis.map((u, i) => (
+    <section class={i === 0 ? 'pt-6 pb-4' : 'pb-4'}>
+      <div class="container-medical">
+        <div class:list={['relative overflow-hidden rounded-2xl bg-gradient-to-r p-6 md:p-8 text-white hover:shadow-2xl transition-shadow duration-300', estiloUni[i % 7].caixa]}>
+          <div class="absolute inset-0 bg-black/20"></div>
+          <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              {u.selo && <span class:list={['inline-block px-3 py-1 rounded-full text-xs font-semibold mb-2 uppercase tracking-wider', estiloUni[i % 7].selo]}>{u.selo}</span>}
+              <h2 class="font-display text-2xl md:text-3xl font-bold text-white drop-shadow-sm flex items-center gap-3">
+                {u.flag && u.flag.t === 'img' && u.flag.img && <Image src={u.flag.img} alt="" aria-hidden="true" height={24} class="h-6 w-auto rounded shadow-sm" />}{u.titulo}
+              </h2>
+              <p class="text-white/90 mt-1 drop-shadow-sm">{u.desc}</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              {u.links[0] && <a href={u.links[0].href} class:list={[btnBase, 'h-11 rounded-md px-8 w-full sm:w-auto', estiloUni[i % 7].b1]}>{u.links[0].t}</a>}
+              {u.links[1] && (i === 0
+                ? <WhatsAppCta ctaId="internacional_lisboa" idioma={idioma} variante="nenhum" class={`${btnBase} border h-11 rounded-md px-8 border-white text-white hover:bg-white/20 w-full sm:w-auto`}>{u.links[1].t}</WhatsAppCta>
+                : <a href="#proximos" class={`${btnBase} border h-11 rounded-md px-8 border-white/50 text-white hover:bg-white/10 w-full sm:w-auto`}>{u.links[1].t}</a>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {realizados.length > 0 && (
+    <section class="py-12" id="anteriores">
+      <div class="container-medical">
+        <div class="mb-8 text-center">
+          <h2 class="text-2xl md:text-3xl font-bold text-foreground">{t.anteriores}</h2>
+          <p class="text-muted-foreground mt-2">{t.anterioresSub}</p>
+        </div>
+        <div class="space-y-10 opacity-90">
+          {realizadosPorPais.map((g) => (
+          <div data-grupo-pais class="space-y-6">
+          <h3 class="font-display text-xl md:text-2xl font-bold text-foreground">{np(g.pais)}</h3>
+          {g.itens.map((c) => (
+            <div data-cidade={c.cidade} class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 border border-primary/30">
+              <div class="relative z-10 grid lg:grid-cols-2 gap-0">
+                <div class="relative overflow-hidden group h-48 lg:h-auto lg:min-h-[280px]">
+                  {c.img && <Image src={c.img} alt={String(c.alt ?? c.cidade)} widths={[480, 720]} sizes="(min-width: 1024px) 640px, 92vw" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />}
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  <span class="absolute bottom-3 left-3 text-white text-sm font-medium">{c.cidade}</span>
+                </div>
+                <div class="p-8 md:p-10">
+                  <div class="flex flex-col h-full justify-between gap-6">
+                    <div>
+                      <span class="inline-block px-3 py-1 bg-primary text-primary-foreground rounded-full text-xs font-semibold mb-4 uppercase tracking-wider">{t.realizado}</span>
+                      <h4 class="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">{c.cidade}</h4>
+                      <div class="flex items-center gap-3 text-foreground"><Icone nome="map-pin" class="h-5 w-5 text-primary" /><span class="font-medium">{c.cidade}, {np(c.pais)}</span></div>
+                    </div>
+                    <WhatsAppCta ctaId={c.cta} idioma={idioma} variante="nenhum" class={`${btnPadraoLg} btn-medical w-full sm:w-auto`}>{t.saber}</WhatsAppCta>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+          </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</div>
+
+<HeroPagina id="topo" selo={t.selo} titulo={h1} texto={intro} resumo={false} />
+
+{servicos && (
+  <section class="py-20" id="servicos">
+    <div class="container-medical">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">{servicos.titulo}</h2>
+        {ps(srv.antes).map((p) => <p class="text-xl text-muted-foreground max-w-2xl mx-auto" set:html={p.html} />)}
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {srv.secoes.map((s, i) => (
+          <div class="bg-card p-8 rounded-2xl border shadow-sm group">
+            <div class="w-14 h-14 rounded-xl gradient-gold flex items-center justify-center mb-6"><Icone nome={icSrv[i % 6]} class="h-7 w-7 text-white" /></div>
+            <h3 class="font-display text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">{s.titulo}</h3>
+            {ps(s.blocos).map((p) => <p class="text-muted-foreground" set:html={p.html} />)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{porque && (
+  <section class="py-20 bg-card/50 relative overflow-hidden" id="brasil">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" style="opacity: 0.5;"></div>
+    <div class="container-medical relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">{porque.titulo}</h2>
+          <div class="space-y-6">
+            {pq.secoes.map((s, i) => (
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg gradient-gold flex items-center justify-center flex-shrink-0"><Icone nome={icPq[i % 3]} class="h-5 w-5 text-white" /></div>
+                <div>
+                  <h3 class="font-semibold text-foreground mb-1">{s.titulo}</h3>
+                  {ps(s.blocos).map((p) => <p class="text-sm text-muted-foreground" set:html={p.html} />)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="relative"><div class="relative">
+          <div class="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-primary/50 via-primary/30 to-primary/50 blur-sm" style="opacity: 0.3;"></div>
+          <div class="relative"><div class="aspect-square rounded-2xl overflow-hidden relative">
+            {pqImg?.img && <Image src={pqImg.img} alt={pqImg.alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 600px, 92vw" class="w-full h-full object-cover" loading="lazy" />}
+          </div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+)}
+
+{realidade && (
+  <section class="py-20 bg-gradient-to-b from-background to-card/50 overflow-hidden" id="dados">
+    <div class="container-medical">
+      <div class="text-center mb-16">
+        {realidade.rotulo && <span class="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">{realidade.rotulo}</span>}
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">{realidade.titulo}</h2>
+        {realPs[0] && <p class="text-xl text-muted-foreground max-w-2xl mx-auto">{realPs[0].texto}</p>}
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        {stats.map((s, i) => (
+          <div class="relative bg-card/60 backdrop-blur-md border border-primary/10 rounded-2xl p-6 h-full">
+            <div class="w-14 h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4"><Icone nome={icStat[i % 4]} class="h-7 w-7 text-primary" /></div>
+            <p class="font-display text-3xl md:text-4xl font-bold text-primary mb-2">{s.n}</p>
+            <p class="font-semibold text-foreground mb-1">{s.l}</p>
+            <p class="text-sm text-muted-foreground">{s.s}</p>
+          </div>
+        ))}
+      </div>
+      {comp && (
+        <div class="mb-16">
+          <h3 class="font-display text-2xl md:text-3xl font-bold text-foreground text-center mb-10">{real.secoes[0].titulo}</h3>
+          <div class="grid md:grid-cols-2 gap-8">
+            {idh && (
+              <div class="bg-card border rounded-2xl p-6 md:p-8">
+                <h4 class="font-semibold text-foreground mb-6">{idh.titulo}</h4>
+                <div class="space-y-4">
+                  {idhItens.map((x) => (
+                    <div class="space-y-2">
+                      <div class="flex justify-between items-center text-sm">
+                        <span class:list={['font-medium', ehSc(x.nome) ? 'text-primary' : 'text-muted-foreground']}>{x.nome}</span>
+                        <span class:list={['font-bold', ehSc(x.nome) ? 'text-primary' : 'text-foreground']}>{x.v}</span>
+                      </div>
+                      <div class="h-3 w-full bg-muted rounded-full overflow-hidden"><div class:list={['h-full rounded-full', ehSc(x.nome) ? 'bg-gradient-to-r from-primary to-primary/80' : 'bg-muted-foreground/40']} style={`width: ${Math.round((num(x.v) / maxIdh) * 100)}%`}></div></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {homic && (
+              <div class="bg-card border rounded-2xl p-6 md:p-8">
+                <h4 class="font-semibold text-foreground mb-6">{homic.titulo}</h4>
+                <div class="space-y-4">
+                  {homItens.map((x) => (
+                    <div class:list={['flex items-center justify-between p-4 rounded-xl border transition-colors', ehSc(x.nome) ? 'bg-primary/5 border-primary/30' : 'bg-muted/30 border-border']}>
+                      <span class:list={['font-medium', ehSc(x.nome) ? 'text-primary' : 'text-muted-foreground']}>{x.nome}</span>
+                      <span class:list={['font-bold text-lg', ehSc(x.nome) ? 'text-primary' : 'text-foreground']}>{x.v}</span>
+                    </div>
+                  ))}
+                </div>
+                {homFonte && <p class="text-xs text-muted-foreground mt-4 text-center">{homFonte.texto}</p>}
+              </div>
+            )}
+          </div>
+          {fontes && (
+            <div class="mt-8 p-6 bg-muted/30 rounded-xl border border-border/50">
+              <h4 class="text-sm font-semibold text-foreground mb-3">{fontes.titulo}</h4>
+              <div class="flex flex-wrap gap-3">
+                {fontesLinks.map((l) => <a class="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors underline" href={l.href} rel="noopener" target="_blank">{l.t}<Icone nome="external-link" class="w-3 h-3" /></a>)}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      {blu && (
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 border border-primary/20">
+          <div class="relative z-10 p-8 md:p-12">
+            <div class="flex flex-col md:flex-row items-center gap-6 mb-8">
+              <div class="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center"><Icone nome="building" class="h-8 w-8 text-primary" /></div>
+              <div class="text-center md:text-left">
+                <h3 class="font-display text-2xl md:text-3xl font-bold text-foreground">{blu.titulo}</h3>
+                {bluPs[0] && <p class="text-muted-foreground">{bluPs[0].texto}</p>}
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              {bluPs.slice(1).map((p) => <div class="flex items-start gap-3 bg-background/50 rounded-xl p-4 border border-border/50"><Icone nome="circle-check" class="h-5 w-5 text-primary flex-shrink-0 mt-0.5" /><span class="text-foreground text-sm md:text-base" set:html={p.html} /></div>)}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+{jornada && (
+  <section class="section-medical bg-background" id="jornada">
+    <div class="container-medical">
+      <div class="text-center mb-16">
+        <h2 class="heading-section text-foreground mb-4">{jornada.titulo}</h2>
+        {jorSub && <p class="text-body max-w-2xl mx-auto">{jorSub.texto}</p>}
+      </div>
+      <div class="relative">
+        <div class="hidden lg:block absolute top-8 left-0 right-0 h-0.5 bg-border"></div>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-6 lg:gap-4">
+          {etapas.map((e, i) => (
+            <li class="relative text-center">
+              <div class="relative inline-flex mb-4">
+                <div class="w-16 h-16 rounded-full gradient-gold flex items-center justify-center relative z-10"><Icone nome={icJor[i % 7]} class="h-7 w-7 text-white" /></div>
+                <span class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-foreground text-background text-sm font-bold flex items-center justify-center z-20">{i + 1}</span>
+              </div>
+              <h3 class="font-semibold text-foreground mb-2 text-sm lg:text-base">{e.titulo}</h3>
+              {e.p && <p class="text-muted-foreground text-xs lg:text-sm">{e.p.texto}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+)}
+
+{recup && (
+  <section class="section-medical bg-gradient-to-br from-accent to-background" id="blumenau">
+    <div class="container-medical">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="relative order-2 lg:order-1">
+          <CarrosselBlumenau slides={slidesBlu} titulo={legenda[0]?.texto ?? 'Blumenau, SC'} subtitulo={legenda[1]?.texto ?? ''} anterior={t.anterior} proximo={t.proximoSlide} />
+        </div>
+        <div class="order-1 lg:order-2">
+          {recup.rotulo && <span class="text-primary font-medium text-sm uppercase tracking-wider mb-4 block">{recup.rotulo}</span>}
+          <h2 class="heading-section text-foreground mb-6">{recup.titulo}</h2>
+          {recPs[0] && <p class="text-body mb-8" set:html={recPs[0].html} />}
+          <div class="grid sm:grid-cols-2 gap-4 mb-10">
+            {recPs.slice(1).map((p) => <div class="flex items-center gap-3 p-4 rounded-lg bg-background border border-border"><Icone nome="circle-check" class="h-5 w-5 text-primary flex-shrink-0" /><span class="text-foreground text-sm font-medium" set:html={p.html} /></div>)}
+          </div>
+          {recLink && <a class={`${btnPadraoLg} btn-medical`} href={recLink.href} rel="noopener" target="_blank">{recLink.texto}</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{avaliacao && (
+  <section class="py-20" id="avaliacao">
+    <div class="container-medical"><div class="max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">{avaliacao.titulo}</h2>
+        {ps(av.antes).map((p) => <p class="text-xl text-muted-foreground mb-8" set:html={p.html} />)}
+      </div>
+      <div class="bg-card p-8 md:p-12 rounded-2xl border shadow-lg text-center">
+        {av.secoes.map((s) => (
+          <>
+            <h3 class="font-display text-2xl font-bold text-foreground mb-3">{s.titulo}</h3>
+            {ps(s.blocos).map((p) => <p class="text-muted-foreground mb-8 max-w-lg mx-auto" set:html={p.html} />)}
+          </>
+        ))}
+        <WhatsAppCta ctaId="internacional_avaliacao" idioma={idioma} variante="nenhum" class={`${btnBase} rounded-md btn-medical bg-green-700 hover:bg-green-800 text-white px-8 py-6 h-11 text-lg`}><Icone nome="message-circle" class="h-5 w-5" />{t.aval}</WhatsAppCta>
+      </div>
+    </div></div>
+  </section>
+)}

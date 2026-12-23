@@ -1,0 +1,17 @@
+---
+// I1: equipe em qualquer idioma. Dados em src/content/equipe; texto em paginas (chave nossa-equipe).
+// CFM: título de especialidade só aparece junto do RQE, que já vem no campo registro.
+import { getCollection } from 'astro:content';
+// C4: visual do Lovable em PaginaEquipe.
+import PaginaEquipe from '../paginas/PaginaEquipe.astro';
+import Base from '../../layouts/Base.astro';
+import { alternatesDe } from '../../lib/rotas-dedicadas';
+
+interface Props { idioma: string }
+const { idioma } = Astro.props;
+const entrada = (await getCollection('paginas', (e) => e.data.chave === 'nossa-equipe' && e.data.idioma === idioma && !e.data.rascunho))[0];
+const d = entrada.data;
+---
+<Base titulo={d.titulo} descricao={d.descricao} idioma={idioma} rota={d.rota} alternates={alternatesDe(d.rota, idioma)} tipoPagina="AboutPage">
+  <PaginaEquipe entrada={entrada} />
+</Base>

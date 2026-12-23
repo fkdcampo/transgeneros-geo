@@ -1,0 +1,32 @@
+# Fonte: ~/.atem/exports/transgender/site-v2/dados-clinica.md, §3 (13/10/2026).
+idioma: "es"
+rota: "/es/publicaciones"
+chave: "publicacoes"
+itens:
+  - tipo: "artigo"
+    rotulo: "artigo"
+    titulo: "Uso de Retalho Peritoneal com Enxerto de Pericrânio em Redesignação Sexual"
+    revista: "Revista do Colégio Brasileiro de Cirurgiões (RCBC)"
+    data: "2026-07-27"
+    ano: 2026
+    autores: "José Carlos Martins Jr., Rinaldo Danesi Pinto, José Vinícius S. Martins, Felipe J. Koleski"
+    doi: "10.1590/0100-6991e-2026000126"
+    doiEn: "10.1590/0100-6991e-2026000126-en"
+    pmid: "42524918"
+    link: "https://www.scielo.br/j/rcbc/a/jxGxJ9X7tXSH6PBGzJkNHqy/?lang=pt"
+  - tipo: "artigo"
+    rotulo: "revisao"
+    titulo: "Cirurgia de Redesignação Sexual pela Técnica de Inversão Peniana"
+    revista: "RCBCP, v. 2, n. 1, pp. 09-26"
+    data: "2026-03-24"
+    ano: 2026
+    autores: "José Carlos Martins Jr, José Vinicius S. Martins"
+    link: null # porta A
+  - tipo: "livro"
+    titulo: "Transgêneros: Orientações Médicas para uma Transição Segura"
+    ano: 2020
+    isbn: null # pendente
+  - tipo: "livro"
+    titulo: "Manual de Redesignação Sexual"
+    ano: null
+    isbn: null # pendente

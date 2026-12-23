@@ -1,0 +1,65 @@
+idioma: "fr"
+rota: "/fr/international"
+chave: "internacional"
+titulo: "Patientes internationales | Transgender Center Brazil"
+descricao: "Accompagnement des patientes venant de l'étranger : aide au voyage, hébergement, consultations en ligne avant la chirurgie et suivi par télémédecine."
+secoes:
+  abertura:
+    texto: "# International Patients\n\nNous offrons un accompagnement complet aux patientes et patients du monde entier. De la première consultation à la convalescence, nous sommes à vos côtés à chaque étape."
+  services-pour-les-patientes-internationales:
+    titulo: "Services pour les patientes internationales"
+    texto: "Un accompagnement complet pour votre parcours médical au Brésil\n\n### Aide au voyage\n\nAide à la préparation du voyage, des vols et des documents nécessaires\n\n### Hébergement\n\nRecommandations d'hôtels et d'appartements proches de la clinique\n\n### Coordination médicale\n\nPlanification chirurgicale complète avec des consultations en ligne en amont\n\n### Assistance 24 h/24, 7 j/7\n\nUne équipe disponible pendant tout votre séjour\n\n### Accompagnement multilingue\n\nÉchanges en portugais, anglais, espagnol, allemand, italien et français\n\n### Suivi à distance\n\nConsultations de suivi par télémédecine après votre retour"
+  pourquoi-choisir-le-bresil:
+    titulo: "Pourquoi choisir le Brésil ?"
+    texto: "### Infrastructures et qualité\n\nBlumenau est une ville bien organisée, avec des infrastructures de qualité\n\n### Un accueil humain\n\nUne équipe attentive et bienveillante, tournée vers votre bien-être\n\n![Blumenau, Santa Catarina - Brésil](../../assets/origem/1dd49a06534b_blumenau-enxaimel.jpg)"
+    imagens:
+      - src: "../../assets/origem/1dd49a06534b_blumenau-enxaimel.jpg"
+        alt: "Blumenau, Santa Catarina - Brésil"
+  la-realite-que-vous-ne-connaissez-pas:
+    rotulo: "La ville"
+    titulo: "Blumenau, Santa Catarina"
+    texto: "Blumenau se trouve dans le sud du Brésil, dans l'État de Santa Catarina. La ville a été fondée par des immigrants allemands et conserve son architecture à colombages."
+  videos-a-la-une:
+    rotulo: "Vidéos"
+    titulo: "Vidéos à la une"
+    texto: "Contenus pédagogiques et informatifs sur nos interventions\n\n### Gemelas trans\n\n[Ouvrir l'original](https://zawicnidevepoxcjlhug.supabase.co/storage/v1/object/public/admin-uploads/videos/1771623029508-u05wll.mp4)\n\n### Twins in Brazil undergo gender transition surgery\n\n[Ouvrir l'original](https://zawicnidevepoxcjlhug.supabase.co/storage/v1/object/public/admin-uploads/videos/1771723422553-ko2nn.mp4)\n\n### Gêmeas fazem readequação de sexo\n\n[Ouvrir l'original](https://zawicnidevepoxcjlhug.supabase.co/storage/v1/object/public/admin-uploads/videos/1771723297214-6qsq38.mp4)"
+  votre-parcours-avec-nous:
+    titulo: "Votre parcours avec nous"
+    texto: "Étape par étape pour les patientes internationales\n\n1\n\n#### Premier contact en ligne\n\nÉvaluation initiale et réponses à vos questions\n\n2\n\n#### Évaluation médicale\n\nPlanification chirurgicale personnalisée\n\n3\n\n#### Préparation préopératoire\n\nConsignes et examens nécessaires\n\n4\n\n#### Voyage au Brésil\n\nArrivée à Blumenau avec un accompagnement complet\n\n5\n\n#### Chirurgie robotique\n\nIntervention avec une technologie de pointe\n\n6\n\n#### Convalescence postopératoire\n\nSuivi 24 heures sur 24\n\n7\n\n#### Retour et suivi\n\nTélémédecine et suivi continu\n\n![Ich Liebe Blumenau - Mairie](../../assets/origem/3a6a51564dfa_blumenau-1.jpg)\n\nBlumenau, SC\n\nSud du Brésil • Héritage européen\n\n![Maisons de style allemand dans le centre de Blumenau](../../assets/origem/ea143ac58bfa_blumenau-2.webp)\n\nBlumenau, SC\n\nSud du Brésil • Héritage européen\n\n![Vue aérienne de Blumenau](../../assets/origem/2554365d3845_blumenau-3.webp)\n\nBlumenau, SC\n\nSud du Brésil • Héritage européen\n\n![Panorama de Blumenau avec le fleuve Itajaí-Açu](../../assets/origem/3583c2ab74b5_blumenau-4.jpg)\n\nBlumenau, SC\n\nSud du Brésil • Héritage européen\n\n![Architecture à colombages à Blumenau](../../assets/origem/a32213e49967_blumenau-5.jpg)\n\nBlumenau, SC\n\nSud du Brésil • Héritage européen\n\nBlumenau, SC\n\nSud du Brésil • Héritage européen"
+    imagens:
+      - src: "../../assets/origem/3a6a51564dfa_blumenau-1.jpg"
+        alt: "Ich Liebe Blumenau - Mairie"
+      - src: "../../assets/origem/ea143ac58bfa_blumenau-2.webp"
+        alt: "Maisons de style allemand dans le centre de Blumenau"
+      - src: "../../assets/origem/2554365d3845_blumenau-3.webp"
+        alt: "Vue aérienne de Blumenau"
+      - src: "../../assets/origem/3583c2ab74b5_blumenau-4.jpg"
+        alt: "Panorama de Blumenau avec le fleuve Itajaí-Açu"
+      - src: "../../assets/origem/a32213e49967_blumenau-5.jpg"
+        alt: "Architecture à colombages à Blumenau"
+  votre-convalescence-dans-le-sud-du-bresil:
+    rotulo: "Découvrez Blumenau"
+    titulo: "Votre convalescence dans le sud du Brésil"
+    texto: "Blumenau, dans le sud du Brésil, offre un cadre calme et accueillant pour votre convalescence après la chirurgie.\n\nSécurité et organisation\n\nHéritage européen (allemand et italien)\n\nPropreté et infrastructures de qualité\n\nConfort pour une convalescence sereine\n\n[Découvrez la ville de Blumenau](https://pt.wikipedia.org/wiki/Blumenau)"
+  demandez-votre-evaluation:
+    titulo: "Demandez votre évaluation"
+    texto: "Envoyez un message sur WhatsApp, l'équipe internationale vous répond directement dans la conversation\n\n### Échangez avec notre équipe internationale\n\nDans votre message, indiquez-nous depuis quel pays vous écrivez, quelle intervention vous souhaitez évaluer et dans quelle langue vous préférez échanger. Si vous le souhaitez, vous pouvez envoyer dans la même conversation des photos et des examens récents. Rien de tout cela n'est obligatoire lors du premier contact : l'équipe vous dira dans sa réponse ce qui est nécessaire pour l'évaluation."
+  unites-par-pays:
+    rotulo: "Demandez votre évaluation"
+    titulo: "Unités par pays"
+    texto: "Nouveau\n\n### ![Portugal](../../assets/origem/5747f9a79d82_pt.png)Transgender Portugal\n\nChirurgie d'affirmation de genre pour patients au Portugal\n\n[En savoir plus](/cirurgia-afirmacao-genero-portugal)[Où nous consultons](/fr/international#portugal-appointments)\n\nNouveau\n\n### ![Italie](../../assets/origem/36313933a808_it.png)Transgender Italie\n\nChirurgie d'affirmation de genre pour patients en Italie\n\n[En savoir plus](/chirurgia-affermazione-genere-italia)[Où nous consultons](/fr/international#italy-appointments)\n\nNouveau\n\n### ![France](../../assets/origem/112a26273153_fr.png)Transgender France\n\nChirurgie d'affirmation de genre pour patients en France\n\n[En savoir plus](/chirurgie-affirmation-genre-france)[Où nous consultons](/fr/international#france-appointments)\n\nNouveau\n\n### ![Espagne](../../assets/origem/e46024808c11_es.png)Transgender Espagne\n\nChirurgie d'affirmation de genre pour patients en Espagne\n\n[En savoir plus](/cirugia-afirmacion-genero-espana)[Où nous consultons](/fr/international#spain-appointments)\n\nNouveau\n\n### ![Allemagne](../../assets/origem/6b8fb1edbc71_de.png)Transgender Allemagne\n\nChirurgie d'affirmation de genre pour patients en Allemagne\n\n[En savoir plus](/geschlechtsangleichung-deutschland)[Où nous consultons](/fr/international#germany-appointments)\n\nNouveau\n\n### ![Suisse](../../assets/origem/6104aedcf3f8_ch.png)Transgender Suisse\n\nChirurgie d'affirmation de genre pour patients en Suisse\n\n[En savoir plus](/geschlechtsangleichung-schweiz)[Où nous consultons](/fr/international#switzerland-appointments)\n\nNouveau\n\n### ![Angleterre](../../assets/origem/fa8751b00cd2_gb-eng.png)Transgender Angleterre\n\nChirurgie d'affirmation de genre pour patients en Angleterre\n\n[En savoir plus](/gender-affirmation-surgery-england)[Où nous consultons](/fr/international#england-appointments)"
+    imagens:
+      - src: "../../assets/origem/5747f9a79d82_pt.png"
+        alt: "Portugal"
+      - src: "../../assets/origem/36313933a808_it.png"
+        alt: "Italie"
+      - src: "../../assets/origem/112a26273153_fr.png"
+        alt: "France"
+      - src: "../../assets/origem/e46024808c11_es.png"
+        alt: "Espagne"
+      - src: "../../assets/origem/6b8fb1edbc71_de.png"
+        alt: "Allemagne"
+      - src: "../../assets/origem/6104aedcf3f8_ch.png"
+        alt: "Suisse"
+      - src: "../../assets/origem/fa8751b00cd2_gb-eng.png"
+        alt: "Angleterre"

@@ -1,0 +1,14 @@
+idioma: "pt-BR"
+rota: "/contato"
+chave: "contato"
+titulo: "Contato e Agendamento | Transgender Center Brazil"
+descricao: "Fale com o Transgender Center Brazil pelo WhatsApp +55 47 99753-9629 ou por e-mail. Consulta presencial em Blumenau, SC, ou consulta por vídeo."
+secoes:
+  abertura:
+    texto: "Contato\n\n# Entre em Contato\n\nEstamos aqui para ajudar você em sua jornada. Entre em contato conosco para agendar uma consulta ou tirar suas dúvidas."
+  entre-em-contato-pelo-whatsapp:
+    titulo: "Entre em Contato pelo WhatsApp"
+    texto: "Escolha a opção que melhor atende sua necessidade e fale diretamente com nossa equipe\n\n### Dúvidas\n\nTire suas dúvidas sobre procedimentos\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas%20sobre%20os%20procedimentos.)\n\n### Agendar Consulta\n\nMarque sua consulta presencial\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20presencial.)\n\n### Consulta por Vídeo\n\nAtendimento online para pacientes à distância\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20por%20v%C3%ADdeo.)\n\n### Contato Geral\n\nFale diretamente com nossa equipe\n\n[WhatsApp](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.)\n\n### Informações de Contato\n\nTelefone\n\n[+55 47 99753-9629](tel:+5547997539629)\n\nE-mail\n\n[clinicadr.martins@hotmail.com](mailto:clinicadr.martins@hotmail.com)\n\nEndereço\n\n[R. Armando Odebrecht, 70 - Salas 807-808 - Garcia, Blumenau - SC](https://maps.google.com/?q=R.+Armando+Odebrecht,+70+Garcia+Blumenau+SC)\n\nHorário de Atendimento\n\nSegunda a Sexta: 8h às 18h"
+  diretrizes-para-consulta-virtual:
+    titulo: "Diretrizes para Consulta Virtual"
+    texto: "Seguimos as regras e diretrizes do Conselho Federal de Medicina e implementamos consultas online com a criação de prontuário eletrônico.\n\n[Agendar Consulta por Vídeo](https://wa.me/5547997539629?text=Ol%C3%A1%2C%20estou%20no%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20por%20v%C3%ADdeo.)"

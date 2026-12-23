@@ -1,0 +1,155 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/livro-transgeneros-orientacoes-medicas-para-uma-transicao-segura{/}?",
+      "destination": "https://www.transgeneros.com.br/publicacoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/produto/consulta-mastectomia-masculinizadora{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/mastectomia-masculinizadora",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimento/mastectomia-masculinizadora{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/mastectomia-masculinizadora",
+      "statusCode": 301
+    },
+    {
+      "source": "/lp-curso-feminizacao-facial-transgender{/}?",
+      "destination": "https://www.transgeneros.com.br/fellow",
+      "statusCode": 301
+    },
+    {
+      "source": "/produto/consulta-feminizacao-corporal{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/feminizacao-corporal",
+      "statusCode": 301
+    },
+    {
+      "source": "/produto/consulta-redesignacao-sexual{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/redesignacao-sexual",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimento/feminizacao-corporal-2{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/feminizacao-corporal",
+      "statusCode": 301
+    },
+    {
+      "source": "/produto/consulta-feminizacao-facial{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/feminizacao-facial",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimento/masculinizacao-facial{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/masculinizacao-facial",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimento/redesignacao-sexual-2{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/redesignacao-sexual",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimento/feminizacao-facial-2{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/feminizacao-facial",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimento/inicio-de-transicao{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/inicio-da-transicao",
+      "statusCode": 301
+    },
+    {
+      "source": "/produto/consulta-cirurgia-da-voz{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/feminizacao-da-voz",
+      "statusCode": 301
+    },
+    {
+      "source": "/links-transgender-center-brazil{/}?",
+      "destination": "https://www.transgeneros.com.br/",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimento/feminizacao-da-voz{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos/feminizacao-da-voz",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimentos/ja-transacionada{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos",
+      "statusCode": 301
+    },
+    {
+      "source": "/obrigado-livro-transgeneros{/}?",
+      "destination": "https://www.transgeneros.com.br/publicacoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimentos/mulher-trans{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos",
+      "statusCode": 301
+    },
+    {
+      "source": "/procedimentos/homem-trans{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos",
+      "statusCode": 301
+    },
+    {
+      "source": "/categoria/consultas{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos",
+      "statusCode": 301
+    },
+    {
+      "source": "/transexperience{/}?",
+      "destination": "https://www.transgeneros.com.br/fellow",
+      "statusCode": 301
+    },
+    {
+      "source": "/orientacoes{/}?",
+      "destination": "https://www.transgeneros.com.br/artigos",
+      "statusCode": 301
+    },
+    {
+      "source": "/indicacoes{/}?",
+      "destination": "https://www.transgeneros.com.br/indicacoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/drmartins{/}?",
+      "destination": "https://www.transgeneros.com.br/dr-martins",
+      "statusCode": 301
+    },
+    {
+      "source": "/sobre-nos{/}?",
+      "destination": "https://www.transgeneros.com.br/sobre",
+      "statusCode": 301
+    },
+    {
+      "source": "/contato{/}?",
+      "destination": "https://www.transgeneros.com.br/contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/equipe{/}?",
+      "destination": "https://www.transgeneros.com.br/nossa-equipe",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop{/}?",
+      "destination": "https://www.transgeneros.com.br/procedimentos",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "destination": "https://www.transgeneros.com.br/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://www.transgeneros.com.br/:path*",
+      "statusCode": 301
+    }
+  ]
+}

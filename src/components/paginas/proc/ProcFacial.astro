@@ -1,0 +1,112 @@
+---
+// C4: corpo de Feminização Facial (pt e it) como no Lovable: coluna principal com seções e
+// barra lateral fixa com as técnicas associadas e o botão de consulta.
+import Figura from '../Figura.astro';
+import Icone from '../Icone.astro';
+import { btnPadrao } from '../classes';
+import { agrupar, puxarImagens, so, type Grupo, type Secao } from '../../../lib/paginas/md';
+
+interface Props { secoes: Secao[] }
+const ss = puxarImagens(Astro.props.secoes).map((s) => ({ ...s, grupos: agrupar(s.blocos) }));
+// Barra lateral: subtítulo com lista (técnicas associadas) e o link de consulta, no fim da página.
+let lateral: Extract<Grupo, { g: 'sub' }> | undefined;
+for (const s of ss) {
+  const i = s.grupos.findIndex((g) => g.g === 'sub' && g.blocos.some((b) => b.t === 'ul'));
+  if (i >= 0) { lateral = s.grupos[i] as Extract<Grupo, { g: 'sub' }>; s.grupos.splice(i, 1); }
+}
+const linkLateral = lateral ? so(lateral.blocos, 'link')[0] : undefined;
+type Bloco2 = { k: 'p'; html: string; ultimo: boolean } | { k: 'imgs'; g: Extract<Grupo, { g: 'imgs' }>; ultimo: boolean } | { k: 'cards'; subs: Extract<Grupo, { g: 'sub' }>[] } | { k: 'par'; sub: Extract<Grupo, { g: 'sub' }>; ultimo: boolean };
+const montar = (grupos: Grupo[]): Bloco2[] => {
+  const out: Bloco2[] = [];
+  grupos.forEach((g, i) => {
+    const ultimo = i === grupos.length - 1;
+    if (g.g === 'p') out.push({ k: 'p', html: g.b.html, ultimo });
+    else if (g.g === 'imgs') out.push({ k: 'imgs', g, ultimo });
+    else if (g.g === 'sub' && g.img) out.push({ k: 'par', sub: g, ultimo });
+    else if (g.g === 'sub') {
+      const u = out[out.length - 1];
+      if (u?.k === 'cards') u.subs.push(g); else out.push({ k: 'cards', subs: [g] });
+    }
+  });
+  return out;
+};
+const h2 = 'font-display text-2xl md:text-3xl font-bold text-foreground';
+type Vista =
+  | { tipo: 'lado'; titulo: string; img: Extract<Grupo, { g: 'imgs' }>['imgs'][number]; ps: { html: string; mb: boolean }[] }
+  | { tipo: 'pilha'; titulo: string; classeH2: string; blocos: (Bloco2 & { ps?: { html: string; mb: boolean }[] })[] };
+const vistas: Vista[] = ss.map((s) => {
+  const g0 = s.grupos[0];
+  if (g0?.g === 'imgs' && g0.imgs.length === 1 && s.grupos.slice(1).every((g) => g.g === 'p')) {
+    const ps = s.grupos.slice(1) as Extract<Grupo, { g: 'p' }>[];
+    return { tipo: 'lado', titulo: s.titulo, img: g0.imgs[0], ps: ps.map((p, i) => ({ html: p.b.html, mb: i < ps.length - 1 })) };
+  }
+  const bl = montar(s.grupos).map((b) => b.k === 'par' ? { ...b, ps: so(b.sub.blocos, 'p').map((p, i, a) => ({ html: p.html, mb: i < a.length - 1 })) } : b);
+  const temPar = bl.some((b) => b.k === 'par');
+  const temCards = bl.some((b) => b.k === 'cards');
+  return { tipo: 'pilha', titulo: s.titulo, classeH2: temPar ? 'mb-8' : temCards ? 'mb-4' : 'mb-6', blocos: bl };
+});
+---
+<section class="py-20" id="conteudo">
+  <div class="container-medical">
+    <div class="grid lg:grid-cols-3 gap-12">
+      <div class="lg:col-span-2 space-y-16">
+        {vistas.map((v) => (
+          <div>
+            {v.tipo === 'lado' && (
+              <div class="grid md:grid-cols-2 gap-6 items-start">
+                <Figura img={v.img.img} alt={v.img.alt} sizes="(min-width: 1024px) 400px, 92vw" />
+                <div>
+                  <h2 class:list={[h2, 'mb-4']}>{v.titulo}</h2>
+                  {v.ps.map((p) => <p class:list={['text-muted-foreground leading-relaxed', p.mb && 'mb-4']} set:html={p.html} />)}
+                </div>
+              </div>
+            )}
+            {v.tipo === 'pilha' && <h2 class:list={[h2, v.classeH2]}>{v.titulo}</h2>}
+            {v.tipo === 'pilha' && v.blocos.map((b) => (
+              <>
+                {b.k === 'p' && <p class="text-muted-foreground leading-relaxed mb-6" set:html={b.html} />}
+                {b.k === 'imgs' && (
+                  <div class:list={['grid md:grid-cols-2 gap-4', !b.ultimo && 'mb-6']}>
+                    {b.g.imgs.map((im) => <Figura img={im.img} alt={im.alt} class="overflow-hidden rounded-xl border shadow-sm " sizes="(min-width: 1024px) 400px, 92vw" />)}
+                  </div>
+                )}
+                {b.k === 'cards' && (
+                  <div class="space-y-4">
+                    {b.subs.map((c) => (
+                      <div class="bg-card p-5 rounded-xl border shadow-sm">
+                        <h3 class="font-display text-lg font-semibold text-foreground mb-2">{c.titulo}</h3>
+                        {so(c.blocos, 'p').map((p) => <p class="text-muted-foreground leading-relaxed text-sm" set:html={p.html} />)}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {b.k === 'par' && (
+                  <div class={b.ultimo ? '' : 'mb-10'}><div class="grid md:grid-cols-2 gap-6 items-start">
+                    <Figura img={b.sub.img?.img} alt={b.sub.img?.alt ?? ''} sizes="(min-width: 1024px) 400px, 92vw" />
+                    <div>
+                      <h3 class="font-display text-xl font-semibold text-foreground mb-3">{b.sub.titulo}</h3>
+                      {(b.ps ?? []).map((p) => <p class:list={['text-muted-foreground leading-relaxed', p.mb && 'mb-4']} set:html={p.html} />)}
+                    </div>
+                  </div></div>
+                )}
+              </>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="space-y-8">
+        {lateral && (
+          <div class="bg-card p-6 rounded-xl border shadow-sm sticky top-32">
+            <h3 class="font-display text-xl font-semibold text-foreground mb-6">{lateral.titulo}</h3>
+            {so(lateral.blocos, 'ul').map((l) => (
+              <ul class="space-y-3">
+                {l.itens.map((t) => <li class="flex items-center gap-3"><Icone nome="circle-check" class="h-5 w-5 text-primary flex-shrink-0" /><span class="text-muted-foreground" set:html={t} /></li>)}
+              </ul>
+            ))}
+            {linkLateral && <div class="mt-8 pt-6 border-t"><a class:list={[btnPadrao, 'btn-medical w-full']} href={linkLateral.href}>{linkLateral.texto}</a></div>}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

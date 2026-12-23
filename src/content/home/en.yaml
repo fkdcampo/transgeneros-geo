@@ -1,0 +1,68 @@
+idioma: "en"
+rota: "/en"
+chave: "inicio"
+titulo: "Gender-Affirming Surgery, Brazil | Transgender Center Brazil"
+descricao: "Gender-affirming surgery clinic in Blumenau, SC, Brazil, with Dr. José Carlos Martins Júnior (CRM/SC 18281). Patients from Brazil and abroad."
+secoes:
+  abertura:
+    texto: "[In-person consultations in Lisbon: March 2027](/en/international#proximos)\n\n# Come and live your Trans Experience.\n\nGender-affirming surgery with advanced robotic technology\n\n[Book Your Consultation](/en/contact)\n\nExplore Our Procedures"
+  featured-videos:
+    rotulo: "Videos"
+    titulo: "Featured Videos"
+    texto: "Educational and informative content about our procedures"
+  guidance-and-information:
+    rotulo: "Guidance"
+    titulo: "Guidance and Information"
+    texto: "Informative articles on transgender health and gender transition\n\n### Psychological Support in Gender Transition: A Complete Guide Based on International Guidelines\n\nA complete guide to psychological support in gender transition, based on the SOC-8 international guidelines. Find out when to see a psychologist experienced in transgender care, what to expect from the support and how to choose a qualified professional.\n\nRead the full article\n\n![Transgender Center Brazil - Clinic reception](../../assets/origem/f1fddb9713f4_clinic-reception.png)"
+    imagens:
+      - src: "../../assets/origem/f1fddb9713f4_clinic-reception.png"
+        alt: "Transgender Center Brazil - Clinic reception"
+  transgender-center-brazil:
+    rotulo: "About Us"
+    titulo: "Transgender Center Brazil"
+    texto: "This project began when we saw the need for a team of professionals who speak the same language when diagnosing and caring for transgender patients.\n\nProfessionals who are truly committed to the cause and to respecting this group of patients and who, above all, have solid medical training based on international guidelines.\n\nDedicated multidisciplinary team\n\nAdvanced robotic technology\n\nCompassionate and ethical care\n\n[Discover Our Story](/en/about-us)"
+  our-procedures:
+    titulo: "Our Procedures"
+    texto: "Care and quality in gender-affirming surgery\n\n![Robotic surgery icon](../../assets/origem/3624831ba4bc_icon-robotic-surgery-DPwx5wuW.jpg)\n\n★ Featured\n\n### Robotic Peritoneal Technique\n\nA technique that uses the peritoneum to line the vaginal canal, with natural lubrication, through minimally invasive robotic surgery.\n\n[Learn More](/en/peritoneal-reassignment)\n\n![Beginning of transition icon](../../assets/origem/9f38026f7a25_icon-transition-WxrXH_P1.jpg)\n\n### Beginning Your Transition\n\nMultidisciplinary support for the beginning of gender transition, including hormone therapy, psychological support and surgical preparation.\n\n[Learn More](/en/procedures/beginning-of-transition)\n\n![Sex reassignment icon](../../assets/origem/657dfb07701c_icon-reassignment-CfJ4eDEo.jpg)\n\n### Sex Reassignment\n\nProcedures that transform male external genitalia into female genitalia. Sexual sensation is an important goal, together with the creation of a functional and aesthetically acceptable vagina.\n\n[Learn More](/en/procedures/sex-reassignment)\n\n![Facial feminisation icon](../../assets/origem/05509993a14f_icon-facial-fem-P2zgRaoV.jpg)\n\n### Facial Feminisation\n\nA set of surgical and aesthetic procedures designed to change masculine facial features, softening and harmonising them for a more feminine appearance.\n\n[Learn More](/en/procedures/facial-feminization)\n\n![Body feminisation icon](../../assets/origem/8d2eb45d4cc0_icon-body-fem-Bp2mez5O.jpg)\n\n### Body Feminisation\n\nAdapting the body to the female gender through techniques tailored to each patient, including breast implants, fat grafting and body contouring.\n\n[Learn More](/en/procedures/body-feminization)\n\n![Voice feminisation icon](../../assets/origem/e9ebf1f5868e_icon-voice-fem-D1DkIQKD.jpg)\n\n### Voice Feminisation\n\nA surgical glottoplasty procedure to raise the fundamental frequency of the voice, giving a more feminine and natural voice.\n\n[Learn More](/en/procedures/voice-feminization)\n\n![Facial masculinisation icon](../../assets/origem/f90fc487e442_icon-facial-masc-Ck2sA7m1.jpg)\n\n### Facial Masculinisation\n\nSurgical and clinical procedures to refine masculine facial details in trans men, complementing the effects of testosterone.\n\n[Learn More](/en/procedures/facial-masculinization)\n\n![Masculinising mastectomy icon](../../assets/origem/ac1cf255f4b7_icon-mastectomy-C3U-u17b.jpg)\n\n### Masculinising Mastectomy\n\nChest contouring surgery to create a masculine chest, the surgery most often sought by trans men.\n\n[Learn More](/en/procedures/masculinizing-mastectomy)\n\n[Explore Our Procedures](/en/procedures)"
+    imagens:
+      - src: "../../assets/origem/3624831ba4bc_icon-robotic-surgery-DPwx5wuW.jpg"
+        alt: "Robotic surgery icon"
+      - src: "../../assets/origem/9f38026f7a25_icon-transition-WxrXH_P1.jpg"
+        alt: "Beginning of transition icon"
+      - src: "../../assets/origem/657dfb07701c_icon-reassignment-CfJ4eDEo.jpg"
+        alt: "Sex reassignment icon"
+      - src: "../../assets/origem/05509993a14f_icon-facial-fem-P2zgRaoV.jpg"
+        alt: "Facial feminisation icon"
+      - src: "../../assets/origem/8d2eb45d4cc0_icon-body-fem-Bp2mez5O.jpg"
+        alt: "Body feminisation icon"
+      - src: "../../assets/origem/e9ebf1f5868e_icon-voice-fem-D1DkIQKD.jpg"
+        alt: "Voice feminisation icon"
+      - src: "../../assets/origem/f90fc487e442_icon-facial-masc-Ck2sA7m1.jpg"
+        alt: "Facial masculinisation icon"
+      - src: "../../assets/origem/ac1cf255f4b7_icon-mastectomy-C3U-u17b.jpg"
+        alt: "Masculinising mastectomy icon"
+  advanced-technology-in-gender-affirming-surgery:
+    rotulo: "Robotic Surgery"
+    titulo: "Advanced Technology in Gender-Affirming Surgery"
+    texto: "Transgender Center Brazil offers robotic genital surgery.\n\n#### Less Tissue Trauma\n\nSmaller, less invasive incisions\n\n[Learn More About Robotic Surgery](/en/peritoneal-reassignment)\n\n![Ich Liebe Blumenau - City Hall](../../assets/origem/3a6a51564dfa_blumenau-1.jpg)\n\nBlumenau, SC\n\nSouthern Brazil • European Heritage\n\n![German-style houses in central Blumenau](../../assets/origem/ea143ac58bfa_blumenau-2.webp)\n\nBlumenau, SC\n\nSouthern Brazil • European Heritage\n\n![Aerial view of Blumenau](../../assets/origem/2554365d3845_blumenau-3.webp)\n\nBlumenau, SC\n\nSouthern Brazil • European Heritage\n\n![Panorama of Blumenau with the Itajaí-Açu river](../../assets/origem/3583c2ab74b5_blumenau-4.jpg)\n\nBlumenau, SC\n\nSouthern Brazil • European Heritage\n\n![Half-timbered architecture in Blumenau](../../assets/origem/a32213e49967_blumenau-5.jpg)\n\nBlumenau, SC\n\nSouthern Brazil • European Heritage\n\nBlumenau, SC\n\nSouthern Brazil • European Heritage"
+    imagens:
+      - src: "../../assets/origem/3a6a51564dfa_blumenau-1.jpg"
+        alt: "Ich Liebe Blumenau - City Hall"
+      - src: "../../assets/origem/ea143ac58bfa_blumenau-2.webp"
+        alt: "German-style houses in central Blumenau"
+      - src: "../../assets/origem/2554365d3845_blumenau-3.webp"
+        alt: "Aerial view of Blumenau"
+      - src: "../../assets/origem/3583c2ab74b5_blumenau-4.jpg"
+        alt: "Panorama of Blumenau with the Itajaí-Açu river"
+      - src: "../../assets/origem/a32213e49967_blumenau-5.jpg"
+        alt: "Half-timbered architecture in Blumenau"
+  your-recovery-in-southern-brazil:
+    rotulo: "Discover Blumenau"
+    titulo: "Your Recovery in Southern Brazil"
+    texto: "Blumenau, in southern Brazil, offers a calm and welcoming setting for your surgical recovery.\n\nSafety and organisation\n\nEuropean heritage (German and Italian)\n\nClean, well-equipped city\n\nComfort for a peaceful recovery\n\n[Discover the City of Blumenau](https://pt.wikipedia.org/wiki/Blumenau)"
+  your-journey-with-us:
+    titulo: "Your Journey With Us"
+    texto: "Step by Step for International Patients\n\n1\n\n#### Initial Online Contact\n\nInitial assessment and answers to your questions\n\n2\n\n#### Medical Assessment\n\nPersonalised surgical planning\n\n3\n\n#### Pre-Operative Preparation\n\nGuidance and the tests you will need\n\n4\n\n#### Travel to Brazil\n\nArrival in Blumenau with full support\n\n5\n\n#### Robotic Surgery\n\nProcedure with advanced technology\n\n6\n\n#### Post-Operative Recovery\n\n24-hour monitoring\n\n7\n\n#### Return and Follow-Up\n\nTelemedicine and ongoing follow-up"
+  testimonials:
+    titulo: "Testimonials"
+    texto: "Stories of transformation and happiness"

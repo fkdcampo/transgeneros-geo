@@ -1,0 +1,68 @@
+idioma: "pt-BR"
+rota: "/"
+chave: "inicio"
+titulo: "Afirmação de Gênero em Blumenau | Transgender Center Brazil"
+descricao: "Clínica de cirurgias de afirmação de gênero em Blumenau, SC, com o Dr. José Carlos Martins Júnior (CRM/SC 18281). Atende pacientes do Brasil e do exterior."
+secoes:
+  abertura:
+    texto: "[Consultas presenciais em Lisboa: março de 2027](/internacional#proximos)\n\n# Venha viver sua Trans Experience.\n\nCirurgias de afirmação de gênero com tecnologia robótica\n\n[Agende sua Consulta](/contato)\n\nConheça Nossos Procedimentos"
+  videos-em-destaque:
+    rotulo: "Vídeos"
+    titulo: "Vídeos em Destaque"
+    texto: "Conteúdos educativos e informativos sobre nossos procedimentos"
+  orientacoes-e-informacoes:
+    rotulo: "Orientações"
+    titulo: "Orientações e Informações"
+    texto: "Artigos informativos sobre saúde transgênero e transição de gênero\n\n### Apoio Psicológico na Transição de Gênero: Guia Completo Baseado nas Diretrizes Internacionais\n\nGuia completo sobre apoio psicológico na transição de gênero baseado nas diretrizes internacionais SOC-8. Saiba quando procurar um psicólogo transgênero, o que esperar do acompanhamento e como escolher um profissional qualificado.\n\nLer artigo completo\n\n![Transgender Center Brazil - Recepção da Clínica](../../assets/origem/f1fddb9713f4_clinic-reception.png)"
+    imagens:
+      - src: "../../assets/origem/f1fddb9713f4_clinic-reception.png"
+        alt: "Transgender Center Brazil - Recepção da Clínica"
+  transgender-center-brazil:
+    rotulo: "Sobre Nós"
+    titulo: "Transgender Center Brazil"
+    texto: "Este projeto surgiu após observarmos a necessidade de criar uma equipe de profissionais que falassem a mesma linguagem ao diagnosticar e tratar pacientes transgêneros.\n\nProfissionais verdadeiramente comprometidos com a causa e o respeito a este grupo de pacientes e que, acima de tudo, tivessem uma sólida formação médica baseada em diretrizes internacionais.\n\nEquipe multidisciplinar\n\nTecnologia robótica\n\nAtendimento humanizado e ético\n\n[Conheça Nossa História](/sobre)"
+  nossos-procedimentos:
+    titulo: "Nossos Procedimentos"
+    texto: "Cuidado e qualidade em cirurgias de afirmação de gênero\n\n![Ícone de cirurgia robótica](../../assets/origem/3624831ba4bc_icon-robotic-surgery-DPwx5wuW.jpg)\n\n★ Destaque\n\n### Técnica Peritôneo Robótica\n\nTécnica que utiliza o peritônio para revestir o canal vaginal, com lubrificação natural, através de cirurgia robótica minimamente invasiva.\n\n[Saiba Mais](/cirurgia-robotica)\n\n![Ícone de início da transição](../../assets/origem/9f38026f7a25_icon-transition-WxrXH_P1.jpg)\n\n### Iniciando a Transição\n\nAcompanhamento multidisciplinar para o início da transição de gênero, incluindo hormonioterapia, acompanhamento psicológico e preparação cirúrgica.\n\n[Saiba Mais](/procedimentos/inicio-da-transicao)\n\n![Ícone de redesignação sexual](../../assets/origem/657dfb07701c_icon-reassignment-CfJ4eDEo.jpg)\n\n### Redesignação Sexual\n\nProcedimentos que transformam a genitália externa masculina em feminina. A sensação sexual é um objetivo importante, junto com a criação de uma vagina funcional e esteticamente aceitável.\n\n[Saiba Mais](/procedimentos/redesignacao-sexual)\n\n![Ícone de feminização facial](../../assets/origem/05509993a14f_icon-facial-fem-P2zgRaoV.jpg)\n\n### Feminização Facial\n\nConjunto de procedimentos cirúrgicos e estéticos destinados a alterar características faciais masculinas, suavizando e harmonizando para uma aparência mais feminina.\n\n[Saiba Mais](/procedimentos/feminizacao-facial)\n\n![Ícone de feminização corporal](../../assets/origem/8d2eb45d4cc0_icon-body-fem-Bp2mez5O.jpg)\n\n### Feminização Corporal\n\nAdaptação do corpo ao gênero feminino, através de técnicas específicas para cada paciente, incluindo implantes mamários, enxerto de gordura e remodelagem.\n\n[Saiba Mais](/procedimentos/feminizacao-corporal)\n\n![Ícone de feminização da voz](../../assets/origem/e9ebf1f5868e_icon-voice-fem-D1DkIQKD.jpg)\n\n### Feminização da Voz\n\nProcedimento cirúrgico de glotoplastia para elevação da frequência vocal fundamental, proporcionando uma voz mais feminina e natural.\n\n[Saiba Mais](/procedimentos/feminizacao-da-voz)\n\n![Ícone de masculinização facial](../../assets/origem/f90fc487e442_icon-facial-masc-Ck2sA7m1.jpg)\n\n### Masculinização Facial\n\nProcedimentos cirúrgicos e clínicos para refinar detalhes faciais masculinos em homens trans, complementando os efeitos da testosterona.\n\n[Saiba Mais](/procedimentos/masculinizacao-facial)\n\n![Ícone de mastectomia masculinizadora](../../assets/origem/ac1cf255f4b7_icon-mastectomy-C3U-u17b.jpg)\n\n### Mastectomia Masculinizadora\n\nCirurgia do contorno do tórax para criação de um tórax masculino, sendo a cirurgia mais procurada por homens trans.\n\n[Saiba Mais](/procedimentos/mastectomia-masculinizadora)\n\n[Conheça Nossos Procedimentos](/procedimentos)"
+    imagens:
+      - src: "../../assets/origem/3624831ba4bc_icon-robotic-surgery-DPwx5wuW.jpg"
+        alt: "Ícone de cirurgia robótica"
+      - src: "../../assets/origem/9f38026f7a25_icon-transition-WxrXH_P1.jpg"
+        alt: "Ícone de início da transição"
+      - src: "../../assets/origem/657dfb07701c_icon-reassignment-CfJ4eDEo.jpg"
+        alt: "Ícone de redesignação sexual"
+      - src: "../../assets/origem/05509993a14f_icon-facial-fem-P2zgRaoV.jpg"
+        alt: "Ícone de feminização facial"
+      - src: "../../assets/origem/8d2eb45d4cc0_icon-body-fem-Bp2mez5O.jpg"
+        alt: "Ícone de feminização corporal"
+      - src: "../../assets/origem/e9ebf1f5868e_icon-voice-fem-D1DkIQKD.jpg"
+        alt: "Ícone de feminização da voz"
+      - src: "../../assets/origem/f90fc487e442_icon-facial-masc-Ck2sA7m1.jpg"
+        alt: "Ícone de masculinização facial"
+      - src: "../../assets/origem/ac1cf255f4b7_icon-mastectomy-C3U-u17b.jpg"
+        alt: "Ícone de mastectomia masculinizadora"
+  tecnologia-de-ponta-em-cirurgias-de-afirmacao-de-genero:
+    rotulo: "Cirurgia Robótica"
+    titulo: "Tecnologia Robótica em Cirurgias de Afirmação de Gênero"
+    texto: "A Transgender Center Brazil oferece cirurgia robótica genital.\n\n#### Cirurgia Minimamente Invasiva\n\nAcesso por pequenas incisões\n\n[Saiba Mais Sobre Cirurgia Robótica](/cirurgia-robotica)\n\n![Ich Liebe Blumenau - Prefeitura](../../assets/origem/3a6a51564dfa_blumenau-1.jpg)\n\nBlumenau, SC\n\nSul do Brasil • Herança Europeia\n\n![Casas alemãs no centro de Blumenau](../../assets/origem/ea143ac58bfa_blumenau-2.webp)\n\nBlumenau, SC\n\nSul do Brasil • Herança Europeia\n\n![Vista aérea de Blumenau](../../assets/origem/2554365d3845_blumenau-3.webp)\n\nBlumenau, SC\n\nSul do Brasil • Herança Europeia\n\n![Panorama de Blumenau com o rio Itajaí-Açu](../../assets/origem/3583c2ab74b5_blumenau-4.jpg)\n\nBlumenau, SC\n\nSul do Brasil • Herança Europeia\n\n![Arquitetura enxaimel em Blumenau](../../assets/origem/a32213e49967_blumenau-5.jpg)\n\nBlumenau, SC\n\nSul do Brasil • Herança Europeia\n\nBlumenau, SC\n\nSul do Brasil • Herança Europeia"
+    imagens:
+      - src: "../../assets/origem/3a6a51564dfa_blumenau-1.jpg"
+        alt: "Ich Liebe Blumenau - Prefeitura"
+      - src: "../../assets/origem/ea143ac58bfa_blumenau-2.webp"
+        alt: "Casas alemãs no centro de Blumenau"
+      - src: "../../assets/origem/2554365d3845_blumenau-3.webp"
+        alt: "Vista aérea de Blumenau"
+      - src: "../../assets/origem/3583c2ab74b5_blumenau-4.jpg"
+        alt: "Panorama de Blumenau com o rio Itajaí-Açu"
+      - src: "../../assets/origem/a32213e49967_blumenau-5.jpg"
+        alt: "Arquitetura enxaimel em Blumenau"
+  sua-recuperacao-no-sul-do-brasil:
+    rotulo: "Conheça Blumenau"
+    titulo: "Sua Recuperação no Sul do Brasil"
+    texto: "Blumenau, no sul do Brasil, oferece um ambiente tranquilo e acolhedor para sua recuperação cirúrgica.\n\nSegurança e organização\n\nHerança europeia (alemã e italiana)\n\nCidade limpa e bem estruturada\n\nConforto para recuperação tranquila\n\n[Conheça a Cidade de Blumenau](https://pt.wikipedia.org/wiki/Blumenau)"
+  sua-jornada-conosco:
+    titulo: "Sua Jornada Conosco"
+    texto: "Passo a Passo para Pacientes Internacionais\n\n1\n\n#### Primeiro Contato Online\n\nAvaliação inicial e esclarecimento de dúvidas\n\n2\n\n#### Avaliação Médica\n\nPlanejamento cirúrgico personalizado\n\n3\n\n#### Preparação Pré-Operatória\n\nOrientações e exames necessários\n\n4\n\n#### Viagem ao Brasil\n\nChegada a Blumenau com suporte completo\n\n5\n\n#### Cirurgia Robótica\n\nProcedimento com tecnologia robótica\n\n6\n\n#### Recuperação Pós-Operatória\n\nAcompanhamento 24 horas\n\n7\n\n#### Retorno e Seguimento\n\nTelemedicina e acompanhamento contínuo"
+  depoimentos:
+    titulo: "Depoimentos"
+    texto: "Histórias de transformação e felicidade"

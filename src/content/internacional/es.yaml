@@ -1,0 +1,65 @@
+idioma: "es"
+rota: "/es/internacional"
+chave: "internacional"
+titulo: "Pacientes internacionales | Transgender Center Brazil"
+descricao: "Apoyo a pacientes de otros países: orientación de viaje, alojamiento, consultas en línea antes de la cirugía y seguimiento por telemedicina al regresar."
+secoes:
+  apertura:
+    texto: "# International Patients\n\nOfrecemos apoyo completo a pacientes de todo el mundo. Desde la primera consulta hasta la recuperación, te acompañamos en cada paso."
+  servicios-para-pacientes-internacionales:
+    titulo: "Servicios para pacientes internacionales"
+    texto: "Apoyo completo para tu camino médico en Brasil\n\n### Orientación de viaje\n\nAyuda con la planificación del viaje, los vuelos y la documentación necesaria\n\n### Alojamiento\n\nRecomendaciones de hoteles y apartamentos cerca de la clínica\n\n### Coordinación médica\n\nPlanificación quirúrgica completa con consultas en línea previas\n\n### Apoyo 24/7\n\nEquipo disponible durante toda tu estancia\n\n### Apoyo multilingüe\n\nAtención en portugués, inglés, español, alemán, italiano y francés\n\n### Seguimiento a distancia\n\nConsultas de seguimiento por telemedicina después del regreso"
+  por-que-elegir-brasil:
+    titulo: "¿Por qué elegir Brasil?"
+    texto: "### Infraestructura y calidad\n\nBlumenau es una ciudad organizada, con infraestructura bien desarrollada\n\n### Atención humanizada\n\nEquipo dedicado y acogedor, centrado en tu bienestar\n\n![Blumenau, Santa Catarina - Brasil](../../assets/origem/1dd49a06534b_blumenau-enxaimel.jpg)"
+    imagens:
+      - src: "../../assets/origem/1dd49a06534b_blumenau-enxaimel.jpg"
+        alt: "Blumenau, Santa Catarina - Brasil"
+  la-realidad-que-no-conoces:
+    rotulo: "La ciudad"
+    titulo: "Blumenau, Santa Catarina"
+    texto: "Blumenau está en el sur de Brasil, en el estado de Santa Catarina. La ciudad fue fundada por inmigrantes alemanes y conserva su arquitectura de entramado de madera."
+  videos-destacados:
+    rotulo: "Videos"
+    titulo: "Videos destacados"
+    texto: "Contenidos educativos e informativos sobre nuestros procedimientos\n\n### Gemelas trans\n\n[Abrir original](https://zawicnidevepoxcjlhug.supabase.co/storage/v1/object/public/admin-uploads/videos/1771623029508-u05wll.mp4)\n\n### Gemelas en Brasil se someten a cirugía de transición de género\n\n[Abrir original](https://zawicnidevepoxcjlhug.supabase.co/storage/v1/object/public/admin-uploads/videos/1771723422553-ko2nn.mp4)\n\n### Gemelas se someten a cirugía de reasignación sexual\n\n[Abrir original](https://zawicnidevepoxcjlhug.supabase.co/storage/v1/object/public/admin-uploads/videos/1771723297214-6qsq38.mp4)"
+  tu-camino-con-nosotros:
+    titulo: "Tu camino con nosotros"
+    texto: "Paso a paso para pacientes internacionales\n\n1\n\n#### Primer contacto en línea\n\nEvaluación inicial y resolución de dudas\n\n2\n\n#### Evaluación médica\n\nPlanificación quirúrgica personalizada\n\n3\n\n#### Preparación preoperatoria\n\nIndicaciones y exámenes necesarios\n\n4\n\n#### Viaje a Brasil\n\nLlegada a Blumenau con apoyo completo\n\n5\n\n#### Cirugía robótica\n\nProcedimiento con tecnología de vanguardia\n\n6\n\n#### Recuperación postoperatoria\n\nAcompañamiento las 24 horas\n\n7\n\n#### Regreso y seguimiento\n\nTelemedicina y seguimiento continuo\n\n![Ich Liebe Blumenau - Ayuntamiento](../../assets/origem/3a6a51564dfa_blumenau-1.jpg)\n\nBlumenau, SC\n\nSur de Brasil • Herencia europea\n\n![Casas de estilo alemán en el centro de Blumenau](../../assets/origem/ea143ac58bfa_blumenau-2.webp)\n\nBlumenau, SC\n\nSur de Brasil • Herencia europea\n\n![Vista aérea de Blumenau](../../assets/origem/2554365d3845_blumenau-3.webp)\n\nBlumenau, SC\n\nSur de Brasil • Herencia europea\n\n![Panorama de Blumenau con el río Itajaí-Açu](../../assets/origem/3583c2ab74b5_blumenau-4.jpg)\n\nBlumenau, SC\n\nSur de Brasil • Herencia europea\n\n![Arquitectura de entramado de madera en Blumenau](../../assets/origem/a32213e49967_blumenau-5.jpg)\n\nBlumenau, SC\n\nSur de Brasil • Herencia europea\n\nBlumenau, SC\n\nSur de Brasil • Herencia europea"
+    imagens:
+      - src: "../../assets/origem/3a6a51564dfa_blumenau-1.jpg"
+        alt: "Ich Liebe Blumenau - Ayuntamiento"
+      - src: "../../assets/origem/ea143ac58bfa_blumenau-2.webp"
+        alt: "Casas de estilo alemán en el centro de Blumenau"
+      - src: "../../assets/origem/2554365d3845_blumenau-3.webp"
+        alt: "Vista aérea de Blumenau"
+      - src: "../../assets/origem/3583c2ab74b5_blumenau-4.jpg"
+        alt: "Panorama de Blumenau con el río Itajaí-Açu"
+      - src: "../../assets/origem/a32213e49967_blumenau-5.jpg"
+        alt: "Arquitectura de entramado de madera en Blumenau"
+  tu-recuperacion-en-el-sur-de-brasil:
+    rotulo: "Conoce Blumenau"
+    titulo: "Tu recuperación en el sur de Brasil"
+    texto: "Blumenau, en el sur de Brasil, ofrece un entorno tranquilo y acogedor para tu recuperación quirúrgica.\n\nSeguridad y organización\n\nHerencia europea (alemana e italiana)\n\nCiudad limpia y bien estructurada\n\nComodidad para una recuperación tranquila\n\n[Conoce la ciudad de Blumenau](https://pt.wikipedia.org/wiki/Blumenau)"
+  solicita-tu-evaluacion:
+    titulo: "Solicita tu evaluación"
+    texto: "Envía un mensaje por WhatsApp y el equipo internacional te responde por allí\n\n### Habla con nuestro equipo internacional\n\nEn el mensaje, cuéntanos desde qué país escribes, qué procedimiento quieres evaluar y en qué idioma prefieres conversar. Si quieres, puedes enviar en la misma conversación fotos y exámenes recientes; nada de esto es obligatorio en el primer contacto, y el equipo te indicará en la respuesta lo que haga falta para la evaluación."
+  unidades-por-pais:
+    rotulo: "Solicita tu evaluación"
+    titulo: "Unidades por país"
+    texto: "Nuevo\n\n### ![Portugal](../../assets/origem/5747f9a79d82_pt.png)Transgender Portugal\n\nCirugía de afirmación de género para pacientes en Portugal\n\n[Saber más](/cirurgia-afirmacao-genero-portugal)[Dónde atendemos](/es/internacional#portugal-appointments)\n\nNuevo\n\n### ![Italia](../../assets/origem/36313933a808_it.png)Transgender Italia\n\nCirugía de afirmación de género para pacientes en Italia\n\n[Saber más](/chirurgia-affermazione-genere-italia)[Dónde atendemos](/es/internacional#italy-appointments)\n\nNuevo\n\n### ![Francia](../../assets/origem/112a26273153_fr.png)Transgender Francia\n\nCirugía de afirmación de género para pacientes en Francia\n\n[Saber más](/chirurgie-affirmation-genre-france)[Dónde atendemos](/es/internacional#france-appointments)\n\nNuevo\n\n### ![España](../../assets/origem/e46024808c11_es.png)Transgender España\n\nCirugía de afirmación de género para pacientes en España\n\n[Saber más](/cirugia-afirmacion-genero-espana)[Dónde atendemos](/es/internacional#spain-appointments)\n\nNuevo\n\n### ![Alemania](../../assets/origem/6b8fb1edbc71_de.png)Transgender Alemania\n\nCirugía de afirmación de género para pacientes en Alemania\n\n[Saber más](/geschlechtsangleichung-deutschland)[Dónde atendemos](/es/internacional#germany-appointments)\n\nNuevo\n\n### ![Suiza](../../assets/origem/6104aedcf3f8_ch.png)Transgender Suiza\n\nCirugía de afirmación de género para pacientes en Suiza\n\n[Saber más](/geschlechtsangleichung-schweiz)[Dónde atendemos](/es/internacional#switzerland-appointments)\n\nNuevo\n\n### ![Inglaterra](../../assets/origem/fa8751b00cd2_gb-eng.png)Transgender Inglaterra\n\nCirugía de afirmación de género para pacientes en Inglaterra\n\n[Saber más](/gender-affirmation-surgery-england)[Dónde atendemos](/es/internacional#england-appointments)"
+    imagens:
+      - src: "../../assets/origem/5747f9a79d82_pt.png"
+        alt: "Portugal"
+      - src: "../../assets/origem/36313933a808_it.png"
+        alt: "Italia"
+      - src: "../../assets/origem/112a26273153_fr.png"
+        alt: "Francia"
+      - src: "../../assets/origem/e46024808c11_es.png"
+        alt: "España"
+      - src: "../../assets/origem/6b8fb1edbc71_de.png"
+        alt: "Alemania"
+      - src: "../../assets/origem/6104aedcf3f8_ch.png"
+        alt: "Suiza"
+      - src: "../../assets/origem/fa8751b00cd2_gb-eng.png"
+        alt: "Inglaterra"

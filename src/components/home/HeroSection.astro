@@ -1,0 +1,51 @@
+---
+// C3: HeroSection do Lovable. Como no Lovable: no celular (abaixo de 768 px) a foto do médico, sem vídeo;
+// no computador o vídeo de fundo mudo em loop, com o mesmo overlay (C7a: em HeroFundo, comum às landings).
+// Selos "anos de experiência" e "milhares de vidas" saem (decisão 7); o link para a unidade Europa fica.
+import HeroFundo from './HeroFundo.astro';
+import WhatsAppCta from '../WhatsAppCta.astro';
+import Icone from './Icone.astro';
+import { btnBase, btnContorno } from './classes';
+import type { DadosHome } from './conteudo';
+interface Props { dados: DadosHome; idioma: string }
+const { dados, idioma } = Astro.props;
+const h = dados.hero;
+---
+<section class="relative min-h-screen flex items-center overflow-hidden">
+  <HeroFundo />
+  <div class="container-medical relative z-10 py-32">
+    <div class="max-w-3xl">
+      <div class="text-center lg:text-left">
+        {h.europa && (
+          <div class="mb-8">
+            <a class="w-full flex justify-center lg:justify-start" href={h.europa.href}>
+              <span class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-accent/30 border border-primary/20 text-foreground text-lg font-semibold backdrop-blur-sm cursor-pointer">
+                <Icone nome="globe" class="h-6 w-6 text-primary" />
+                <span>{h.europa.texto}</span>
+                <Icone nome="arrow-right" class="h-5 w-5 text-primary/70" />
+              </span>
+            </a>
+          </div>
+        )}
+        <h1 class="heading-display text-foreground mb-6">{h.h1Inicio}{h.h1Destaque && <span class="block text-gradient-gold">{h.h1Destaque}</span>}</h1>
+        <p class="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl mx-auto lg:mx-0">{h.subtitulo}</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <div><WhatsAppCta ctaId="hero_agendar" idioma={idioma} variante="nenhum" class={`${btnBase.replace(' text-sm', '')} bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-8 btn-medical text-base group`}>
+            {h.agendar}<Icone nome="arrow-right" class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+          </WhatsAppCta></div>
+          <div><a href="#procedimentos" class={`${btnContorno} border-foreground/30 text-foreground hover:bg-foreground/10 backdrop-blur-sm`}>{h.procedimentos}</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#procedimentos" aria-label={dados.rotulos.rolar} class="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2">
+    <span class="w-6 h-10 border-2 border-foreground/30 rounded-full flex justify-center cursor-pointer">
+      <span class="block w-1.5 h-3 bg-primary rounded-full mt-2 hero-rolar"></span>
+    </span>
+  </a>
+</section>
+<style>
+  .hero-rolar { animation: hero-rolar 1.5s ease-in-out infinite; }
+  @keyframes hero-rolar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+  @media (prefers-reduced-motion: reduce) { .hero-rolar { animation: none; } }
+</style>

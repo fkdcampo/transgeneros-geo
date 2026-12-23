@@ -1,0 +1,91 @@
+---
+// C4: /sobre e /it/chi-siamo com as seções do Lovable (história com fotos, valores, localização, contato).
+// Texto do markdown da entrada. Sem o selo "20+ anos de experiência" (texto retirado do site novo).
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import HeroPagina from './HeroPagina.astro';
+import CtaContato from './CtaContato.astro';
+import Icone from './Icone.astro';
+import MapaLeve from './MapaLeve.astro';
+import { blocos, secoes, so } from '../../lib/paginas/md';
+import { por } from '../../i18n/idiomas';
+
+interface Props { entrada: CollectionEntry<'paginas'> }
+const { entrada } = Astro.props;
+const d = entrada.data;
+const { antes, secoes: ss } = secoes(blocos(entrada.body ?? '', entrada.data.idioma));
+const intro = so(antes, 'p')[0]?.texto;
+const [historia, valores, local] = ss;
+const fotos = so(historia?.blocos ?? [], 'img');
+const valoresSec = valores ? secoes(valores.blocos, 3) : { antes: [], secoes: [] };
+const icones = ['heart', 'shield', 'award', 'users'];
+---
+<HeroPagina selo={por(d.idioma, { 'pt-BR': 'Sobre Nós', it: 'Chi Siamo', en: 'About Us', es: 'Sobre Nosotros', fr: 'À Propos', de: 'Über uns' })} titulo={d.h1} texto={d.resumo ?? intro} generica />
+
+{historia && (
+  <section class="py-20" id="historia">
+    <div class="container-medical">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">{historia.titulo}</h2>
+          <div class="space-y-4 text-muted-foreground leading-relaxed">
+            {(d.resumo && intro ? [{ html: intro }] : []).concat(so(historia.blocos, 'p')).map((p) => <p set:html={p.html} />)}
+          </div>
+        </div>
+        <div class="relative">
+          <div class="grid grid-cols-2 gap-4">
+            {fotos.map((f) => f.img && (
+              <div class="aspect-[4/3] rounded-xl overflow-hidden shadow-lg">
+                <Image src={f.img} alt={f.alt} widths={[320, 640]} sizes="(min-width: 1024px) 300px, 45vw" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{valores && (
+  <section class="py-20 bg-card/50 relative overflow-hidden" id="valores">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" style="opacity: 0.5;"></div>
+    <div class="container-medical relative z-10">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">{valores.titulo}</h2>
+        {so(valoresSec.antes, 'p')[0] && <p class="text-xl text-muted-foreground max-w-2xl mx-auto">{so(valoresSec.antes, 'p')[0].texto}</p>}
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {valoresSec.secoes.map((v, i) => (
+          <div class="transform-gpu will-change-transform perspective-1000 bg-card p-8 rounded-2xl border shadow-sm group">
+            <div class="w-14 h-14 rounded-xl gradient-gold flex items-center justify-center mb-6"><Icone nome={icones[i % 4]} class="h-7 w-7 text-white" /></div>
+            <h3 class="font-display text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">{v.titulo}</h3>
+            {so(v.blocos, 'p').map((p) => <p class="text-muted-foreground" set:html={p.html} />)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{local && (
+  <section class="py-20" id="localizacao">
+    <div class="container-medical">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">{local.titulo}</h2>
+          <div class="space-y-4 text-muted-foreground leading-relaxed">
+            {so(local.blocos, 'p').map((p) => <p set:html={p.html} />)}
+          </div>
+          {so(local.blocos, 'ul').map((l) => (
+            <ul class="mt-6 space-y-3">
+              {l.itens.map((i) => <li class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-primary"></div><span class="text-foreground" set:html={i} /></li>)}
+            </ul>
+          ))}
+        </div>
+        <MapaLeve idioma={d.idioma} />
+      </div>
+    </div>
+  </section>
+)}
+
+<CtaContato idioma={d.idioma} />

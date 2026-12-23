@@ -1,0 +1,41 @@
+---
+// C4: seção "Entre em Contato" (section-medical bg-primary) do Lovable, no fim das páginas de conteúdo.
+// O botão do WhatsApp segue o WhatsAppCta da casa (cta_section).
+import WhatsAppCta from '../WhatsAppCta.astro';
+import Icone from './Icone.astro';
+import { btnBrancoLg, btnVazadoBrancoLg, idiomaCurto } from './classes';
+import { por } from '../../i18n/idiomas';
+import { rotaEm } from '../../i18n/equivalentes';
+interface Props { idioma?: string; agendarCta?: string }
+// agendarCta: quando informado, "Agendar Consulta Online" abre o WhatsApp com esse cta_id (páginas de procedimento).
+const idioma = Astro.props.idioma ?? 'pt-BR';
+const agendarCta = Astro.props.agendarCta;
+// Textos do Lovable (dicionários i18next do bundle de 2026-10-15). Links para a página do idioma quando existe.
+const t = {
+  ...por(idioma, {
+    'pt-BR': { titulo: 'Entre em Contato', sub: 'Estamos aqui para ajudar você', agendar: 'Agendar Consulta Online', wa: 'Falar pelo WhatsApp', intl: 'Falar com Equipe Internacional' },
+    it: { titulo: 'Contattaci', sub: 'Siamo qui per aiutarti', agendar: 'Prenota una consulenza online', wa: 'Chatta su WhatsApp', intl: 'Parla con il team internazionale' },
+    en: { titulo: 'Get in Touch', sub: 'We are here to help you', agendar: 'Schedule Online Consultation', wa: 'Chat on WhatsApp', intl: 'Talk to International Team' },
+    es: { titulo: 'Contáctanos', sub: 'Estamos aquí para ayudarte', agendar: 'Agendar consulta en línea', wa: 'Hablar por WhatsApp', intl: 'Hablar con el equipo internacional' },
+    fr: { titulo: 'Contactez-nous', sub: 'Nous sommes là pour vous aider', agendar: 'Planifier une consultation en ligne', wa: 'Discuter sur WhatsApp', intl: "Parler avec l'équipe internationale" },
+    de: { titulo: 'Kontaktieren Sie uns', sub: 'Wir sind hier, um Ihnen zu helfen', agendar: 'Online-Termin vereinbaren', wa: 'Per WhatsApp chatten', intl: 'Mit dem internationalen Team sprechen' },
+  }),
+  contato: rotaEm('/contato', idioma),
+  internacional: rotaEm('/internacional', idioma),
+};
+---
+<section class="section-medical bg-primary" id="cta">
+  <div class="container-medical text-center">
+    <div>
+      <h2 class="heading-section text-primary-foreground mb-6">{t.titulo}</h2>
+      <p class="text-primary-foreground/80 text-lg max-w-2xl mx-auto mb-10">{t.sub}</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        {agendarCta
+          ? <WhatsAppCta ctaId={agendarCta} idioma={idiomaCurto(idioma)} variante="nenhum" class={btnBrancoLg}><Icone nome="phone" class="mr-2 h-5 w-5" />{t.agendar}</WhatsAppCta>
+          : <a class={btnBrancoLg} href={t.contato}><Icone nome="phone" class="mr-2 h-5 w-5" />{t.agendar}</a>}
+        <WhatsAppCta ctaId="cta_section" idioma={idiomaCurto(idioma)} variante="nenhum" class={btnVazadoBrancoLg}><Icone nome="message-circle" class="mr-2 h-5 w-5" />{t.wa}</WhatsAppCta>
+        <a class={btnVazadoBrancoLg} href={t.internacional}><Icone nome="globe" class="mr-2 h-5 w-5" />{t.intl}</a>
+      </div>
+    </div>
+  </div>
+</section>
