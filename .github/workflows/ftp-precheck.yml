@@ -1,0 +1,36 @@
+name: FTP precheck (read-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  precheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: FTPS PWD LIST CWD
+        env:
+          FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, ssl
+          from ftplib import FTP_TLS, error_perm
+          ctx = ssl._create_unverified_context()
+          ftp = FTP_TLS(context=ctx, timeout=30)
+          ftp.connect(os.environ['FTP_SERVER'], 21)
+          ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
+          ftp.prot_p()
+          print('PWD:', ftp.pwd())
+          print('LIST root:')
+          for line in ftp.mlsd(): print(' ', line[0], line[1].get('type'))
+          for cand in ['/domains/transgeneros.online/public_html/', '/public_html/', '/domains/', '/']:
+              try:
+                  ftp.cwd(cand); print('CWD OK:', cand, '-> PWD:', ftp.pwd())
+                  names=[n for n,t in ftp.mlsd()][:30]
+                  print('  entries:', names)
+              except Exception as e:
+                  print('CWD FAIL:', cand, type(e).__name__, str(e)[:120])
+          ftp.quit()
+          PY
