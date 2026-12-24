@@ -8,36 +8,78 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Remove source copy from public_html, keep compiled site
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --silent && npm run build --silent
+      - name: Inventory, backup list, remove development files only
         env:
           FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
         run: |
+          (cd dist && find . -type f | sed 's|^\./||' | sort) > /tmp/dist-files.txt
           python3 - <<'PY'
-          import os, ssl
+          import os, ssl, tarfile, io
           from ftplib import FTP_TLS
-          REMOVE = ['legado','tsconfig.json','tests','src','docs','package-lock.json','playwright.config.ts','astro.config.mjs','vercel.json','.git','package.json','public','api','.github','README.md','scripts','.gitignore']
+          SOURCE_TOP = {'legado','tests','src','docs','public','api','.github','scripts','.git','tsconfig.json','package-lock.json','playwright.config.ts','astro.config.mjs','vercel.json','package.json','README.md','.gitignore'}
+          KEEP = {'.ftp-deploy-sync-state.json'}
+          dist = set(l.strip() for l in open('/tmp/dist-files.txt') if l.strip())
           ctx = ssl._create_unverified_context()
           ftp = FTP_TLS(context=ctx, timeout=60)
           ftp.connect(os.environ['FTP_SERVER'], 21)
           ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
-          ftp.prot_p()
-          ftp.cwd('/public_html')
-          def rm(path):
-              try:
-                  entries = list(ftp.mlsd(path))
-              except Exception:
-                  ftp.delete(path); print('deleted file', path); return
-              for name, facts in entries:
+          ftp.prot_p(); ftp.cwd('/public_html')
+          remote = {}
+          def walk(path):
+              for name, facts in ftp.mlsd(path or '.'):
                   if name in ('.','..'): continue
-                  child = f"{path}/{name}"
-                  if facts.get('type') == 'dir': rm(child)
-                  else: ftp.delete(child)
-              ftp.rmd(path); print('deleted dir', path)
-          for item in REMOVE:
-              try: rm(item)
-              except Exception as e: print('skip', item, type(e).__name__, str(e)[:100])
-          print('remaining:', sorted(n for n,t in ftp.mlsd() if n not in ('.','..'))[:40])
+                  rel = f"{path}/{name}" if path else name
+                  if facts.get('type') == 'dir': walk(rel)
+                  else: remote[rel] = int(facts.get('size') or 0)
+          walk('')
+          extra = sorted(set(remote) - dist - KEEP)
+          missing = sorted(dist - set(remote))
+          print(f"remote={len(remote)} dist={len(dist)} extra={len(extra)} missing={len(missing)}")
+          print('missing sample:', missing[:10])
+          to_delete = [x for x in extra if x.split('/')[0] in SOURCE_TOP]
+          other = [x for x in extra if x.split('/')[0] not in SOURCE_TOP]
+          print(f"delete={len(to_delete)} other_extra_kept={len(other)} {other[:20]}")
+          # backup extras to artifact file
+          with tarfile.open('/tmp/extras-backup.tar.gz','w:gz') as tar:
+              for rel in to_delete:
+                  buf = io.BytesIO()
+                  try: ftp.retrbinary(f'RETR {rel}', buf.write)
+                  except Exception as e: print('backup skip', rel, e); continue
+                  data = buf.getvalue(); info = tarfile.TarInfo(rel); info.size = len(data)
+                  tar.addfile(info, io.BytesIO(data))
+          print('backup bytes:', os.path.getsize('/tmp/extras-backup.tar.gz'))
+          for rel in to_delete:
+              ftp.delete(rel)
+          print('deleted files:', len(to_delete))
+          # remove now-empty source dirs, deepest first
+          dirs = set()
+          for rel in to_delete:
+              parts = rel.split('/')[:-1]
+              for i in range(1, len(parts)+1): dirs.add('/'.join(parts[:i]))
+          for d in sorted(dirs, key=lambda x: -x.count('/')):
+              try: ftp.rmd(d)
+              except Exception: pass
+          remote2 = {}
+          def walk2(path):
+              for name, facts in ftp.mlsd(path or '.'):
+                  if name in ('.','..'): continue
+                  rel = f"{path}/{name}" if path else name
+                  if facts.get('type') == 'dir': walk2(rel)
+                  else: remote2[rel] = 1
+          walk2('')
+          print(f"after remote={len(remote2)} extra={sorted(set(remote2)-dist-KEEP)[:20]} missing={len(dist-set(remote2))}")
           ftp.quit()
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-html-extras-backup
+          path: /tmp/extras-backup.tar.gz
+          retention-days: 30
