@@ -17,7 +17,7 @@ jobs:
       - name: Compare public_html with dist manifest via SSH
         env:
           SSH_HOST: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          SSH_PASS: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          SSH_PASS: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
         run: |
           pip install --quiet paramiko
           (cd dist && find . -type f | sed 's|^\./||' | sort) > /tmp/dist-files.txt
