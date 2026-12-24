@@ -7,7 +7,7 @@ import { IDIOMAS, idiomaDaRota } from '../src/i18n/idiomas.ts';
 
 const raiz = new URL('../', import.meta.url).pathname;
 const DIST = raiz + 'dist/';
-const SITE = 'https://www.transgeneros.com.br';
+const SITE = 'https://transgeneros.online';
 const erros = [];
 
 const arquivos = (dir) => readdirSync(dir).flatMap((n) => {

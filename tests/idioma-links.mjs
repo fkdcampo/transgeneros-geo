@@ -10,7 +10,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const DIST = resolve(process.argv[2] ?? new URL('../dist/', import.meta.url).pathname);
-const SITE = 'https://www.transgeneros.com.br';
+const SITE = 'https://transgeneros.online';
 
 const familia = (l) => {
   const base = String(l ?? '').split('-')[0].toLowerCase();

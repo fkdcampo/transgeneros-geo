@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { IDIOMAS, idiomaDaRota, idiomaSite } from '../src/i18n/idiomas.ts';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
-const SITE = 'https://www.transgeneros.com.br';
+const SITE = 'https://transgeneros.online';
 const MANIFESTO = '/Users/rodrigobrag4/.atem/exports/transgender/site-v2/backup-lovable/manifesto.json';
 const erros = [];
 
