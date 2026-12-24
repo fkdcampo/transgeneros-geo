@@ -2,8 +2,11 @@
 // Contrato de eventos: clientes-vertice/teste-transgeneros/gtm/dicionario-eventos-2026-10.md (versao 2026-10-13 mais o adendo de 2026-10).
 
 export const GTM_ID = 'GTM-TS9Z9C5J';
-// O GTM so carrega neste host, ou com gtm_debug na URL, ou com sessionStorage.tc_debug === '1'.
+// Container do site de testes transgeneros.online (GA4 G-9YFR2WJ5HQ dentro dele).
+export const GTM_ID_TESTE = 'GTM-MB3PPN3Z';
+// O GTM so carrega nestes hosts, ou com gtm_debug na URL, ou com sessionStorage.tc_debug === '1'.
 export const HOST_PRODUCAO = 'www.transgeneros.com.br';
+export const HOST_TESTE = 'transgeneros.online';
 
 // Regioes com consentimento negado por padrao (UE, EEE, Reino Unido e Suica).
 export const REGIOES_NEGADAS = [

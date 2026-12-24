@@ -4,7 +4,7 @@
 // Contrato: docs/medicao/contrato-site.md.
 import { transformSync } from 'esbuild';
 import {
-  GTM_ID, HOST_PRODUCAO, REGIOES_NEGADAS, NEGADO, PADRAO_RESTO, ESPERA_UPDATE_MS, COOKIE_CONSENTIMENTO,
+  GTM_ID, GTM_ID_TESTE, HOST_PRODUCAO, HOST_TESTE, REGIOES_NEGADAS, NEGADO, PADRAO_RESTO, ESPERA_UPDATE_MS, COOKIE_CONSENTIMENTO,
   CHAVES as K, FUSOS_NEGADOS_EXTRA, PARAMS_ATRIBUICAO, CLICK_IDS, CLICK_IDS_GOOGLE, UTM_SOURCE_META, VALIDADE_CLICK_IDS_DIAS,
 } from '../config/medicao';
 
@@ -18,7 +18,7 @@ var L=location,S,P,path=L.pathname,now=Date.now(),q=new URLSearchParams(L.search
 try{S=sessionStorage;P=localStorage}catch(e){}
 function gs(k){try{return S.getItem(k)}catch(e){return null}}
 // GTM o mais cedo possivel, logo depois do consentimento padrao e do update.
-if(L.hostname==='${HOST_PRODUCAO}'||q.has('gtm_debug')||gs('${K.debug}')==='1'){dl.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var x=d.createElement('script');x.async=true;x.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';d.head.appendChild(x)}
+var gid=L.hostname==='${HOST_TESTE}'?'${GTM_ID_TESTE}':'${GTM_ID}';if(L.hostname==='${HOST_PRODUCAO}'||L.hostname==='${HOST_TESTE}'||q.has('gtm_debug')||gs('${K.debug}')==='1'){dl.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var x=d.createElement('script');x.async=true;x.src='https://www.googletagmanager.com/gtm.js?id='+gid;d.head.appendChild(x)}
 g('set','ads_data_redaction',true);g('set','url_passthrough',true);
 function ss(k,v){try{S.setItem(k,v)}catch(e){}}
 ${J(PARAMS_ATRIBUICAO)}.forEach(function(k){var v=q.get(k);if(v){a[k]=v;t=1}});
