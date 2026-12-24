@@ -1,0 +1,73 @@
+name: Clone validation
+on:
+  push:
+    branches: [clone-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify original 744 files by SHA-256
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sys
+          m=json.load(open('docs/clone-validation-manifest.json'))
+          missing=[]; divergent=[]
+          for rel,expected in m['files_sha256'].items():
+              if not os.path.isfile(rel): missing.append(rel); continue
+              h=hashlib.sha256(open(rel,'rb').read()).hexdigest()
+              if h!=expected: divergent.append(rel)
+          print(f"original={len(m['files_sha256'])} missing={len(missing)} divergent={len(divergent)}")
+          for x in missing+divergent: print(x)
+          sys.exit(1 if missing or divergent else 0)
+          PY
+      - run: npm ci
+      - run: npm run build
+      - name: Static validations
+        run: |
+          node tests/lint-cfm.mjs dist
+          node tests/unicos.mjs
+          node tests/seo.mjs
+          node tests/hreflang.mjs
+      - name: Unit and redirect tests
+        run: |
+          node --test tests/unit/
+          node --test tests/redirects.test.mjs
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Playwright tests
+        continue-on-error: true
+        run: npx playwright test --reporter=dot
+      - name: Internal links
+        continue-on-error: true
+        run: node tests/links.mjs
+      - name: Lighthouse and budget
+        continue-on-error: true
+        run: |
+          node tests/lighthouse.mjs
+          node tests/budget.mjs
+      - name: Inventory compiled site
+        if: always()
+        run: |
+          test -f dist/index.html
+          echo "dist files: $(find dist -type f | wc -l)"
+          echo "dist bytes: $(du -sb dist | cut -f1)"
+          echo "html pages: $(find dist -name '*.html' | wc -l)"
+          echo "videos: $(find dist -name '*.mp4' | wc -l)"
+          find dist -type f | sort > dist-inventory.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transgeneros-site-compilado
+          path: |
+            dist
+            dist-inventory.txt
+          retention-days: 14
