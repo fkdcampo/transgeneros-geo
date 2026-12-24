@@ -1,6 +1,11 @@
 name: Deploy Hostinger (transgeneros.online)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+concurrency:
+  group: deploy-transgeneros-online
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -15,6 +20,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Mandatory tests
+        run: node --test tests/unit/ && node tests/seo.mjs dist
       - name: Confirm compiled entry page
         run: test -f dist/index.html
       - name: Deploy via FTPS
