@@ -2,7 +2,7 @@
 import { clinica as c, medico as m, perfis } from '../config/site';
 import { idiomasAtivos } from '../i18n/equivalentes';
 
-export const SITE = 'https://www.transgeneros.com.br';
+export const SITE = 'https://transgeneros.online';
 export const abs = (rota: string) => (/^https?:/.test(rota) ? rota : SITE + (rota === '/' ? '' : rota));
 export const ID_CLINICA = `${SITE}/#clinica`;
 export const ID_SITE = `${SITE}/#site`;

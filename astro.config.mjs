@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { gruposComAlternates, hreflangDe, xDefaultDe } from './src/i18n/equivalentes.ts';
 import { IDIOMAS } from './src/i18n/idiomas.ts';
 
-const SITE = 'https://www.transgeneros.com.br';
+const SITE = 'https://transgeneros.online';
 
 // T18: lê rota, rascunho e atualizadoEm do frontmatter (md) e do YAML de primeiro nível em src/content.
 function metaConteudo() {

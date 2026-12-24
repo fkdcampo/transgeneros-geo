@@ -25,4 +25,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://www.transgeneros.com.br/sitemap-index.xml
+Sitemap: https://transgeneros.online/sitemap-index.xml
