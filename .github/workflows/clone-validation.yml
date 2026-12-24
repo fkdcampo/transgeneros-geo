@@ -1,7 +1,7 @@
 name: Clone validation
 on:
   push:
-    branches: [clone-validation]
+    branches: [main, clone-validation]
   workflow_dispatch:
 permissions:
   contents: read
