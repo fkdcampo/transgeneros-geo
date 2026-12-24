@@ -1,0 +1,46 @@
+name: SSH inventory (read-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --silent && npm run build --silent
+      - name: Compare public_html with dist manifest via SSH
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          SSH_PASS: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+        run: |
+          pip install --quiet paramiko
+          (cd dist && find . -type f | sed 's|^\./||' | sort) > /tmp/dist-files.txt
+          wc -l /tmp/dist-files.txt
+          python3 - <<'PY'
+          import os, paramiko
+          c = paramiko.SSHClient(); c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+          c.connect(os.environ['SSH_HOST'], port=65002, username='u420878188', password=os.environ['SSH_PASS'], timeout=30)
+          def run(cmd):
+              _, out, err = c.exec_command(cmd, timeout=120)
+              return out.read().decode(), err.read().decode()
+          for cmd in ['pwd; ls -la', 'ls -la domains/transgeneros.online/ 2>/dev/null || ls -la ~/domains/transgeneros.online/ 2>/dev/null || find . -maxdepth 3 -name public_html -type d']:
+              o,e = run(cmd); print('$',cmd); print(o); print(e)
+          o,e = run('cd domains/transgeneros.online/public_html && find . -type f | sed "s|^\\./||" | sort')
+          remote = [l for l in o.splitlines() if l]
+          dist = [l.strip() for l in open('/tmp/dist-files.txt') if l.strip()]
+          extra = sorted(set(remote) - set(dist))
+          missing = sorted(set(dist) - set(remote))
+          print(f'remote={len(remote)} dist={len(dist)} extra={len(extra)} missing={len(missing)}')
+          print('EXTRA top-level counts:')
+          from collections import Counter
+          print(Counter(x.split('/')[0] for x in extra))
+          print('EXTRA sample:', extra[:40])
+          print('MISSING sample:', missing[:20])
+          c.close()
+          PY
