@@ -1,0 +1,43 @@
+name: FTP cleanup source copy (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Remove source copy from public_html, keep compiled site
+        env:
+          FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, ssl
+          from ftplib import FTP_TLS
+          REMOVE = ['legado','tsconfig.json','tests','src','docs','package-lock.json','playwright.config.ts','astro.config.mjs','vercel.json','.git','package.json','public','api','.github','README.md','scripts','.gitignore']
+          ctx = ssl._create_unverified_context()
+          ftp = FTP_TLS(context=ctx, timeout=60)
+          ftp.connect(os.environ['FTP_SERVER'], 21)
+          ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
+          ftp.prot_p()
+          ftp.cwd('/public_html')
+          def rm(path):
+              try:
+                  entries = list(ftp.mlsd(path))
+              except Exception:
+                  ftp.delete(path); print('deleted file', path); return
+              for name, facts in entries:
+                  if name in ('.','..'): continue
+                  child = f"{path}/{name}"
+                  if facts.get('type') == 'dir': rm(child)
+                  else: ftp.delete(child)
+              ftp.rmd(path); print('deleted dir', path)
+          for item in REMOVE:
+              try: rm(item)
+              except Exception as e: print('skip', item, type(e).__name__, str(e)[:100])
+          print('remaining:', sorted(n for n,t in ftp.mlsd() if n not in ('.','..'))[:40])
+          ftp.quit()
+          PY
