@@ -46,12 +46,16 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Playwright tests
         continue-on-error: true
-        run: npx playwright test --reporter=dot
+        run: npx playwright test tests/*.spec.ts --reporter=dot
       - name: Internal links
         continue-on-error: true
         run: node tests/links.mjs
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
       - name: Lighthouse and budget
         continue-on-error: true
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: |
           node tests/lighthouse.mjs
           node tests/budget.mjs
