@@ -23,8 +23,8 @@ const rotaDe = (arq) => {
 const conta = (html, re) => (html.match(re) ?? []).length;
 
 const obrigatorios = {
-  MedicalClinic: ['name', 'legalName', 'taxID', 'identifier', 'address', 'geo', 'telephone', 'email', 'url', 'logo', 'image', 'sameAs', 'availableLanguage'],
-  WebSite: ['url', 'name'],
+  MedicalClinic: ['name', 'legalName', 'taxID', 'identifier', 'address', 'geo', 'telephone', 'email', 'url', 'logo', 'image', 'sameAs', 'contactPoint'],
+  WebSite: ['url', 'name', 'inLanguage'],
   Person: ['name', 'alternateName', 'honorificPrefix', 'jobTitle', 'identifier', 'alumniOf', 'worksFor', 'sameAs'],
   MedicalProcedure: ['name', 'description', 'url', 'procedureType'],
   FAQPage: ['mainEntity'],
@@ -73,6 +73,11 @@ for (const arq of htmls) {
     for (const n of nos) {
       for (const t of tipos(n)) {
         for (const c of obrigatorios[t] ?? []) if (n[c] === undefined || n[c] === '' ) erros.push(`${rota}: ${t} sem ${c}`);
+      }
+      if (tipos(n).includes('MedicalClinic')) {
+        const cp = n.contactPoint;
+        if ('availableLanguage' in n) erros.push(`${rota}: availableLanguage direto em MedicalClinic`);
+        if (!cp || cp['@type'] !== 'ContactPoint' || !cp.telephone || !cp.email || !Array.isArray(cp.availableLanguage) || !['pt-BR','it','en','es','fr','de'].every(l => cp.availableLanguage.includes(l))) erros.push(`${rota}: ContactPoint incompleto`);
       }
       const lang = html.match(/<html[^>]*\blang="([^"]+)"/)?.[1];
       if (typeof n['@id'] === 'string' && n['@id'].endsWith('#pagina') && n.inLanguage !== lang) erros.push(`${rota}: inLanguage ${n.inLanguage}, esperado ${lang}`);
