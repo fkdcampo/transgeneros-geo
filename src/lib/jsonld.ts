@@ -32,6 +32,7 @@ export function jsonldClinica(): Obj {
     geo: { '@type': 'GeoCoordinates', latitude: c.geo.latitude, longitude: c.geo.longitude },
     telephone: c.telefoneE164,
     email: c.email,
+    contactPoint: { '@type': 'ContactPoint', telephone: c.telefoneE164, email: c.email, availableLanguage: idiomasAtivos },
     url: SITE,
     logo: abs(LOGO),
     image: abs(OG_PADRAO),
