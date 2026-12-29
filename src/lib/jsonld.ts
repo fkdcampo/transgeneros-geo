@@ -36,7 +36,6 @@ export function jsonldClinica(): Obj {
     logo: abs(LOGO),
     image: abs(OG_PADRAO),
     sameAs: [url('instagram-clinica'), url('facebook')],
-    availableLanguage: idiomasAtivos,
   };
 }
 
@@ -66,7 +65,7 @@ export function jsonldMedico(knowsAbout: string[] = [], idioma: string = 'pt-BR'
 }
 
 export function jsonldPagina(tipo: string, rota: string, nome: string, idioma: string): Obj {
-  return { '@type': tipo, '@id': `${abs(rota)}#pagina`, url: abs(rota), name: nome, inLanguage: idioma, isPartOf: { '@id': ID_SITE }, about: { '@id': ID_CLINICA } };
+  return { '@type': tipo, '@id': `${abs(rota)}#pagina`, url: abs(rota), name: nome, inLanguage: idioma, isPartOf: { '@id': ID_SITE }, about: { '@id': tipo === 'ProfilePage' ? ID_MEDICO : ID_CLINICA }, ...(tipo === 'ProfilePage' ? { mainEntity: { '@id': ID_MEDICO } } : {}) };
 }
 
 export function jsonldProcedimento(p: { nome: string; descricao: string; rota: string; howPerformed?: string; preparation?: string; followup?: string }): Obj {
